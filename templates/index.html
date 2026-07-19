@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>StudyMind AI — Education Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-top">
+    <div class="brand">
+      <span class="brand-icon">🧠</span>
+      <span class="brand-name">StudyMind AI</span>
+    </div>
+    <button class="icon-btn" id="sidebarToggleBtn" onclick="toggleSidebar()" title="Toggle sidebar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+
+  <button class="new-chat-btn" onclick="newChat()">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    New Chat
+  </button>
+
+  <!-- Recent Chats -->
+  <div class="sec-label">Recent Chats</div>
+  <div class="chat-history" id="chatHistory">
+    <div class="history-empty" id="historyEmpty">No chats yet</div>
+  </div>
+
+  <div class="sidebar-divider"></div>
+
+  <!-- Study Modes -->
+  <div class="sec-label">🎓 Student Tools</div>
+  <div class="mode-list">
+    <div class="mode-item active" id="mode-chat" onclick="setMode('chat')"><span>💬</span><span class="mode-text">Chat Tutor</span></div>
+    <div class="mode-item" id="mode-explain" onclick="setMode('explain')"><span>��</span><span class="mode-text">Explain</span></div>
+    <div class="mode-item" id="mode-homework" onclick="setMode('homework')"><span>✏️</span><span class="mode-text">Homework Help</span></div>
+    <div class="mode-item" id="mode-quiz" onclick="setMode('quiz')"><span>❓</span><span class="mode-text">Quiz Me</span></div>
+    <div class="mode-item" id="mode-flashcard" onclick="setMode('flashcard')"><span>🃏</span><span class="mode-text">Flashcards</span></div>
+    <div class="mode-item" id="mode-solve" onclick="setMode('solve')"><span>🔢</span><span class="mode-text">Solve Problems</span></div>
+    <div class="mode-item" id="mode-summary" onclick="setMode('summary')"><span>📝</span><span class="mode-text">Summarize</span></div>
+    <div class="mode-item" id="mode-studyplan" onclick="setMode('studyplan')"><span>📅</span><span class="mode-text">Study Plan</span></div>
+    <div class="mode-item" id="mode-notes" onclick="setMode('notes')"><span>📓</span><span class="mode-text">Smart Notes</span></div>
+    <div class="mode-item" id="mode-essay" onclick="setMode('essay')"><span>✍️</span><span class="mode-text">Essay Help</span></div>
+    <div class="mode-item" id="mode-translate" onclick="setMode('translate')"><span>🌍</span><span class="mode-text">Language Learn</span></div>
+    <div class="mode-item" id="mode-debate" onclick="setMode('debate')"><span>⚖️</span><span class="mode-text">Debate Both Sides</span></div>
+    <div class="mode-item" id="mode-suggest" onclick="setMode('suggest')"><span>💡</span><span class="mode-text">Topic Suggestions</span></div>
+  </div>
+
+  <div class="sidebar-divider"></div>
+
+  <!-- Teacher Tools -->
+  <div class="sec-label">👩‍🏫 Teacher Tools</div>
+  <div class="mode-list">
+    <div class="mode-item" id="mode-lessonplan" onclick="setMode('lessonplan')"><span>📋</span><span class="mode-text">Lesson Plan</span></div>
+    <div class="mode-item" id="mode-rubric" onclick="setMode('rubric')"><span>📊</span><span class="mode-text">Grade Rubric</span></div>
+  </div>
+
+  <div class="sidebar-divider"></div>
+
+  <!-- Grade Level -->
+  <div class="sec-label">Grade Level</div>
+  <select class="grade-select" id="gradeSelect">
+    <option value="elementary school">Elementary School</option>
+    <option value="middle school">Middle School</option>
+    <option value="high school" selected>High School</option>
+    <option value="undergraduate">Undergraduate</option>
+    <option value="graduate">Graduate</option>
+    <option value="professional">Professional</option>
+  </select>
+
+  <div class="sidebar-footer">
+    <button class="footer-btn" onclick="openSettings()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span class="mode-text"> Settings</span>
+    </button>
+    <button class="footer-btn" onclick="showLogout()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      <span class="mode-text"> Log out</span>
+    </button>
+    <div class="user-card" onclick="openSettings('profile')">
+      <div class="user-av" id="userAv">S</div>
+      <div class="mode-text">
+        <div class="user-name" id="userNameDisplay">Student</div>
+        <div class="user-plan">Free Plan · StudyMind AI</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══ MAIN ═══ -->
+<main class="main" id="main">
+  <div class="topbar">
+    <button class="icon-btn" id="menuBtn" onclick="toggleSidebar()" title="Toggle sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="topbar-center">
+      <span>🧠</span> <span id="topbarTitle">StudyMind AI</span>
+    </div>
+    <div class="topbar-right">
+      <div class="status-pill"><span class="green-dot"></span> AI Online</div>
+      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="Toggle theme">🌙</button>
+      <button class="icon-btn" onclick="openSettings()" title="Settings">⚙️</button>
+    </div>
+  </div>
+
+  <!-- Chat area -->
+  <div class="chat" id="chat">
+    <div class="welcome" id="welcome">
+      <div class="w-logo">🧠</div>
+      <h1 class="w-title">StudyMind AI</h1>
+      <p class="w-sub">Your AI-powered education platform — powered by Llama 3.3 70B<br>
+      <span class="w-badge">🏆 OpenAI Build Week 2026 · Education Track</span></p>
+
+      <!-- Subject quick-start grid -->
+      <div class="subject-bar">
+        <button class="subj-btn" onclick="setSubject('math')">📐 Math</button>
+        <button class="subj-btn" onclick="setSubject('science')">🔬 Science</button>
+        <button class="subj-btn" onclick="setSubject('history')">📜 History</button>
+        <button class="subj-btn" onclick="setSubject('english')">📚 English</button>
+        <button class="subj-btn" onclick="setSubject('cs')">💻 CS</button>
+        <button class="subj-btn" onclick="setSubject('languages')">🌍 Languages</button>
+        <button class="subj-btn" onclick="setSubject('biology')">🧬 Biology</button>
+        <button class="subj-btn" onclick="setSubject('chemistry')">⚗️ Chemistry</button>
+      </div>
+
+      <!-- Feature cards -->
+      <div class="cards" id="welcomeCards">
+        <div class="card" onclick="setModeAndAsk('homework','Solve: 2x + 5 = 13, find x')">
+          <div class="card-icon">✏️</div>
+          <div class="card-title">Homework Help</div>
+          <div class="card-sub">Step-by-step solutions with concept explanations</div>
+        </div>
+        <div class="card" onclick="setModeAndAsk('explain','Explain the Pythagorean theorem with examples')">
+          <div class="card-icon">📖</div>
+          <div class="card-title">Explain Anything</div>
+          <div class="card-sub">Clear explanations adapted to your grade level</div>
+        </div>
+        <div class="card" onclick="setModeAndAsk('quiz','Quiz me on the American Revolution')">
+          <div class="card-icon">❓</div>
+          <div class="card-title">Quiz Me</div>
+          <div class="card-sub">AI-generated quizzes with instant feedback</div>
+        </div>
+        <div class="card" onclick="setModeAndAsk('flashcard','Create flashcards for the periodic table')">
+          <div class="card-icon">🃏</div>
+          <div class="card-title">Flashcards</div>
+          <div class="card-sub">Smart flashcards with memory tips & mnemonics</div>
+        </div>
+        <div class="card" onclick="setModeAndAsk('studyplan','Build a 2-week study plan for calculus exam')">
+          <div class="card-icon">📅</div>
+          <div class="card-title">Study Plan</div>
+          <div class="card-sub">Personalized schedules for exams & deadlines</div>
+        </div>
+        <div class="card" onclick="setModeAndAsk('notes','Take Cornell notes on: photosynthesis and cellular respiration')">
+          <div class="card-icon">📓</div>
+          <div class="card-title">Smart Notes</div>
+          <div class="card-sub">Cornell, outline & bullet-point note styles</div>
+        </div>
+        <div class="card" onclick="setModeAndAsk('essay','Review my essay introduction: The Industrial Revolution transformed society by...')">
+          <div class="card-icon">✍️</div>
+          <div class="card-title">Essay Help</div>
+          <div class="card-sub">Writing feedback with rubric-based scoring</div>
+        </div>
+        <div class="card" onclick="setModeAndAsk('lessonplan','Create a lesson plan on: the water cycle, for 8th grade, 45 minutes')">
+          <div class="card-icon">📋</div>
+          <div class="card-title">Lesson Plan</div>
+          <div class="card-sub">For teachers: full lesson plans with assessments</div>
+        </div>
+        <div class="card" onclick="setModeAndAsk('translate','Translate and teach me: Hello, how are you today? in Spanish')">
+          <div class="card-icon">🌍</div>
+          <div class="card-title">Language Learning</div>
+          <div class="card-sub">Translate + grammar + pronunciation + vocab</div>
+        </div>
+      </div>
+
+      <p class="w-hint">💡 Tip: Use the sidebar to switch between Student Tools and Teacher Tools</p>
+    </div>
+  </div>
+
+  <!-- Input dock -->
+  <div class="input-dock">
+    <div class="input-wrap">
+      <div class="input-box" id="inputBox">
+        <span class="mode-tag" id="modeTag">💬 Chat Tutor</span>
+        <textarea id="inp" rows="1" placeholder="Ask anything — homework, concepts, quizzes, essays..." onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+        <div class="input-actions">
+          <button class="send-btn" id="sendBtn" onclick="send()" title="Send (Enter)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="input-hint">StudyMind AI · Llama 3.3 70B · OpenAI Build Week 2026 · Education Track</div>
+    </div>
+  </div>
+</main>
+
+<!-- ═══ SETTINGS MODAL ═══ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeSettings()"></div>
+<div class="modal" id="settingsModal">
+  <div class="modal-header">
+    <h2>⚙️ Settings</h2>
+    <button class="icon-btn" onclick="closeSettings()">✕</button>
+  </div>
+  <div class="modal-tabs">
+    <button class="tab-btn active" onclick="switchTab('profile')">👤 Profile</button>
+    <button class="tab-btn" onclick="switchTab('appearance')">🎨 Appearance</button>
+    <button class="tab-btn" onclick="switchTab('billing')">💳 Billing</button>
+    <button class="tab-btn" onclick="switchTab('about')">ℹ️ About</button>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="tab-content active" id="tab-profile">
+    <div class="profile-header">
+      <div class="profile-avatar" id="profileAv">S</div>
+      <div>
+        <div class="profile-name" id="profileNameDisplay">Student</div>
+        <div class="profile-email" id="profileEmailDisplay">student@example.com</div>
+        <div class="profile-badge">✅ Free Plan · OpenAI Build Week 2026</div>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group" style="flex:1"><label>First Name</label><input type="text" id="firstName" placeholder="First name"></div>
+      <div class="form-group" style="flex:1"><label>Last Name</label><input type="text" id="lastName" placeholder="Last name"></div>
+    </div>
+    <div class="form-group"><label>Email</label><input type="email" id="emailField" placeholder="your@email.com"></div>
+    <div class="form-row">
+      <div class="form-group" style="flex:1"><label>School / University</label><input type="text" id="schoolField" placeholder="e.g. UW Bothell"></div>
+      <div class="form-group" style="flex:1"><label>Major / Subject</label><input type="text" id="majorField" placeholder="e.g. Computer Science"></div>
+    </div>
+    <div class="form-group">
+      <label>I am a</label>
+      <select class="grade-select" id="roleSelect" style="margin:0;width:100%">
+        <option value="student">👨‍🎓 Student</option>
+        <option value="teacher">👩‍🏫 Teacher / Educator</option>
+        <option value="parent">👨‍👧 Parent</option>
+        <option value="self-learner">🧠 Self-Learner</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn-primary" onclick="saveProfile()">💾 Save Profile</button>
+      <button class="btn-secondary" onclick="closeSettings()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- APPEARANCE -->
+  <div class="tab-content" id="tab-appearance">
+    <div class="setting-row">
+      <div><div class="setting-label">Dark Mode</div><div class="setting-sub">Toggle dark / light theme</div></div>
+      <label class="toggle"><input type="checkbox" id="darkToggle" onchange="applyThemeToggle()" checked><span class="toggle-slider"></span></label>
+    </div>
+    <div class="setting-row">
+      <div><div class="setting-label">Font Size</div><div class="setting-sub">Adjust text size</div></div>
+      <select class="mini-select" id="fontSizeSelect" onchange="applyFontSize()">
+        <option value="14px">Small</option><option value="16px" selected>Medium</option>
+        <option value="18px">Large</option><option value="20px">X-Large</option>
+      </select>
+    </div>
+    <div class="setting-row">
+      <div><div class="setting-label">Accent Color</div><div class="setting-sub">Choose your color theme</div></div>
+      <div class="color-picks">
+        <div class="color-pick active" style="background:#10a37f" onclick="setAccent('#10a37f',this)" title="Green (ChatGPT)"></div>
+        <div class="color-pick" style="background:#6c63ff" onclick="setAccent('#6c63ff',this)" title="Purple"></div>
+        <div class="color-pick" style="background:#3b82f6" onclick="setAccent('#3b82f6',this)" title="Blue"></div>
+        <div class="color-pick" style="background:#f59e0b" onclick="setAccent('#f59e0b',this)" title="Amber"></div>
+        <div class="color-pick" style="background:#ef4444" onclick="setAccent('#ef4444',this)" title="Red"></div>
+        <div class="color-pick" style="background:#ec4899" onclick="setAccent('#ec4899',this)" title="Pink"></div>
+      </div>
+    </div>
+    <div class="setting-row">
+      <div><div class="setting-label">Show Timestamps</div><div class="setting-sub">Show time on messages</div></div>
+      <label class="toggle"><input type="checkbox" id="tsToggle" checked onchange="saveAppearance()"><span class="toggle-slider"></span></label>
+    </div>
+    <div class="setting-row">
+      <div><div class="setting-label">Sidebar Open by Default</div><div class="setting-sub">Show sidebar on start</div></div>
+      <label class="toggle"><input type="checkbox" id="sidebarDefaultToggle" checked onchange="saveSidebarPref()"><span class="toggle-slider"></span></label>
+    </div>
+    <div><button class="btn-danger-sm" onclick="clearAllChats()">🗑️ Clear All Chat History</button></div>
+  </div>
+
+  <!-- BILLING -->
+  <div class="tab-content" id="tab-billing">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="plan-card">
+        <div class="plan-badge">✅ Current Plan</div>
+        <div class="plan-name">Free</div>
+        <div class="plan-price">$0<span>/mo</span></div>
+        <ul class="plan-features">
+          <li>✅ 50 messages/day</li>
+          <li>✅ 15 AI study modes</li>
+          <li>✅ Student & Teacher tools</li>
+          <li>✅ Chat history (7 days)</li>
+          <li>⬜ Unlimited messages</li>
+          <li>⬜ PDF export</li>
+          <li>⬜ Priority AI (GPT-4o)</li>
+        </ul>
+      </div>
+      <div class="plan-card pro-plan">
+        <div class="plan-badge pro-badge">⭐ PRO PLAN</div>
+        <div class="plan-name">Pro</div>
+        <div class="plan-price">$9<span>/mo</span></div>
+        <ul class="plan-features">
+          <li>✅ Unlimited messages</li>
+          <li>✅ All 20 AI modes</li>
+          <li>✅ Teacher + Student tools</li>
+          <li>✅ Unlimited history</li>
+          <li>✅ PDF export</li>
+          <li>✅ Priority AI (GPT-4o)</li>
+          <li>✅ Advanced analytics</li>
+        </ul>
+        <button class="btn-upgrade" onclick="toast('🚀 Pro coming soon! Stay tuned.')">Upgrade to Pro →</button>
+      </div>
+    </div>
+    <div style="background:var(--ub);border:1px solid var(--border);border-radius:12px;padding:16px">
+      <div style="font-size:0.88rem;font-weight:700;margin-bottom:10px">📊 Usage This Month</div>
+      <div class="billing-info">
+        <div class="billing-row"><span>Messages Used</span><span id="msgUsed">0 / 50</span></div>
+        <div class="billing-row"><span>Study Sessions</span><span id="sessionCount">0</span></div>
+        <div class="billing-row"><span>Favorite Mode</span><span id="favMode">Chat</span></div>
+        <div class="billing-row"><span>Member Since</span><span>2026</span></div>
+        <div class="billing-row"><span>AI Engine</span><span>Llama 3.3 70B</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="tab-content" id="tab-about">
+    <div class="about-hero">
+      <div class="about-icon">🧠</div>
+      <div class="about-title">StudyMind AI</div>
+      <div class="about-version">Version 4.0 · OpenAI Build Week 2026 · Education Track</div>
+    </div>
+    <div class="about-grid">
+      <div class="about-card"><div class="ac-icon">🤖</div><div class="ac-label">AI Model</div><div class="ac-val">Llama 3.3 70B</div></div>
+      <div class="about-card"><div class="ac-icon">⚡</div><div class="ac-label">Provider</div><div class="ac-val">Groq API</div></div>
+      <div class="about-card"><div class="ac-icon">🛠️</div><div class="ac-label">Backend</div><div class="ac-val">Flask 3.0</div></div>
+      <div class="about-card"><div class="ac-icon">🎓</div><div class="ac-label">Track</div><div class="ac-val">Education</div></div>
+      <div class="about-card"><div class="ac-icon">✨</div><div class="ac-label">AI Modes</div><div class="ac-val">20 Features</div></div>
+      <div class="about-card"><div class="ac-icon">👨‍💻</div><div class="ac-label">Builder</div><div class="ac-val">Abhishek D.</div></div>
+    </div>
+    <p class="about-desc">StudyMind AI is an intelligent education platform for students, teachers, and self-learners. Built for the OpenAI Build Week 2026 — it covers homework help, quizzes, flashcards, lesson plans, rubrics, language learning, smart notes, and more. Free and powered by Groq's blazing-fast AI.</p>
+    <div class="about-links">
+      <a class="about-link" href="https://github.com" target="_blank">📁 GitHub</a>
+      <a class="about-link" href="https://devpost.com" target="_blank">🏆 Devpost</a>
+      <a class="about-link" href="/health" target="_blank">❤️ Health</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ LOGOUT CONFIRM ═══ -->
+<div class="modal-overlay" id="logoutOverlay" onclick="hideLogout()" style="display:none"></div>
+<div class="confirm-modal" id="logoutModal">
+  <div class="confirm-icon">🚪</div>
+  <div class="confirm-title">Log Out?</div>
+  <div class="confirm-sub">Your chat history is saved locally and will be here when you return.</div>
+  <div class="confirm-btns">
+    <button class="btn-danger" onclick="doLogout()">Log Out</button>
+    <button class="btn-secondary" onclick="hideLogout()">Stay</button>
+  </div>
+</div>
+
+<!-- ═══ TOAST ═══ -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── Constants ────────────────────────────────────────────────────────────────
+const MODES = {
+  chat:       {tag:'💬 Chat Tutor',   label:'Chat Tutor',   url:'/chat'},
+  explain:    {tag:'📖 Explain',      label:'Explain',      url:'/chat'},
+  homework:   {tag:'✏️ Homework',     label:'Homework Help',url:'/homework'},
+  quiz:       {tag:'❓ Quiz',         label:'Quiz Me',      url:'/chat'},
+  flashcard:  {tag:'🃏 Flashcard',    label:'Flashcards',   url:'/chat'},
+  solve:      {tag:'🔢 Solve',        label:'Solve',        url:'/chat'},
+  summary:    {tag:'📝 Summary',      label:'Summarize',    url:'/chat'},
+  studyplan:  {tag:'📅 Study Plan',   label:'Study Plan',   url:'/chat'},
+  notes:      {tag:'📓 Smart Notes',  label:'Smart Notes',  url:'/notes'},
+  essay:      {tag:'✍️ Essay',        label:'Essay Help',   url:'/essay'},
+  translate:  {tag:'🌍 Language',     label:'Language Learn',url:'/translate'},
+  debate:     {tag:'⚖️ Debate',       label:'Debate',       url:'/debate'},
+  suggest:    {tag:'💡 Suggest',      label:'Suggest',      url:'/suggest'},
+  lessonplan: {tag:'📋 Lesson Plan',  label:'Lesson Plan',  url:'/lessonplan'},
+  rubric:     {tag:'📊 Rubric',       label:'Grade Rubric', url:'/rubric'},
+};
+
+const SUBJECT_CARDS = {
+  math: [
+    {icon:'🔢',title:'Solve Equations',sub:'Step-by-step algebra & calculus',q:"Solve step by step: 3x² - 12x + 9 = 0"},
+    {icon:'📐',title:'Geometry Help',sub:'Proofs, shapes & theorems',q:"Explain the Pythagorean theorem with 3 real examples"},
+    {icon:'📊',title:'Statistics',sub:'Probability, data & distributions',q:"Explain the central limit theorem for high school students"},
+  ],
+  science: [
+    {icon:'🔬',title:'Biology',sub:'Cells, DNA, evolution & more',q:"Explain cellular respiration step by step with diagrams in text"},
+    {icon:'⚗️',title:'Chemistry',sub:'Reactions, elements & compounds',q:"Explain how to balance chemical equations with examples"},
+    {icon:'⚡',title:'Physics',sub:"Newton's laws, energy & waves",q:"Explain Newton's three laws of motion with real-world examples"},
+  ],
+  history: [
+    {icon:'🏛️',title:'World History',sub:'Ancient to modern civilizations',q:"Create a timeline and summary of World War II causes and effects"},
+    {icon:'🗽',title:'US History',sub:'American history & government',q:"Explain the causes of the American Civil War"},
+    {icon:'🌏',title:'Geography',sub:'Countries, cultures & maps',q:"Explain the significance of the Silk Road trade routes"},
+  ],
+  english: [
+    {icon:'📚',title:'Literature',sub:'Analysis, themes & characters',q:"Analyze the themes of justice and power in To Kill a Mockingbird"},
+    {icon:'✍️',title:'Essay Writing',sub:'Structure, thesis & arguments',q:"How do I write a strong 5-paragraph persuasive essay?"},
+    {icon:'📖',title:'Grammar',sub:'Rules, punctuation & style',q:"Explain the difference between active and passive voice with examples"},
+  ],
+  cs: [
+    {icon:'🐍',title:'Python',sub:'Code, algorithms & debugging',q:"Explain Python lists, dictionaries and loops with code examples"},
+    {icon:'🌐',title:'Web Dev',sub:'HTML, CSS & JavaScript',q:"Explain how the DOM works and how JavaScript manipulates it"},
+    {icon:'🧮',title:'Algorithms',sub:'Sorting, search & complexity',q:"Explain Big O notation and time complexity with examples"},
+  ],
+  languages: [
+    {icon:'🇪🇸',title:'Spanish',sub:'Vocabulary, grammar & phrases',q:"Translate and teach me: Good morning, my name is Alex. in Spanish"},
+    {icon:'🇫🇷',title:'French',sub:'Conjugations & conversation',q:"Translate and teach me: Where is the library? in French"},
+    {icon:'🇩🇪',title:'German',sub:'Cases, articles & verbs',q:"Teach me the basics of German sentence structure with examples"},
+  ],
+  biology: [
+    {icon:'🧬',title:'DNA & Genetics',sub:'Inheritance, mutations & traits',q:"Explain DNA replication and transcription step by step"},
+    {icon:'🦠',title:'Microbiology',sub:'Bacteria, viruses & immunity',q:"Explain how the human immune system fights viruses"},
+    {icon:'🌿',title:'Ecosystems',sub:'Food webs, biomes & ecology',q:"Explain the carbon cycle and its role in climate change"},
+  ],
+  chemistry: [
+    {icon:'⚗️',title:'Reactions',sub:'Types, balancing & stoichiometry',q:"Explain the 5 types of chemical reactions with examples"},
+    {icon:'🔵',title:'Atomic Structure',sub:'Electrons, orbitals & bonds',q:"Explain covalent vs ionic bonding with diagrams in text"},
+    {icon:'💧',title:'Solutions',sub:'Acids, bases & concentration',q:"Explain pH scale, acids and bases with everyday examples"},
+  ],
+};
+
+// ─── State ────────────────────────────────────────────────────────────────────
+let mode = 'chat';
+let msgs = 0;
+let isBusy = false;
+let sidebarOpen = true;
+let chatHistory = JSON.parse(localStorage.getItem('sm_history') || '[]');
+let currentSession = [];
+let settings = JSON.parse(localStorage.getItem('sm_settings') || '{}');
+
+// ─── Init ─────────────────────────────────────────────────────────────────────
+function init() {
+  applySettings();
+  renderHistory();
+  loadProfile();
+  updateBilling();
+  // Sidebar default state
+  const sidebarPref = settings.sidebarOpen !== false;
+  if (!sidebarPref) {
+    sidebarOpen = false;
+    document.getElementById('sidebar').classList.add('collapsed');
+    document.getElementById('main').classList.add('sidebar-closed');
+    document.getElementById('sidebarDefaultToggle').checked = false;
+  }
+}
+
+function applySettings() {
+  if (settings.theme) {
+    document.documentElement.setAttribute('data-theme', settings.theme);
+    document.getElementById('darkToggle').checked = settings.theme === 'dark';
+    document.getElementById('themeBtn').textContent = settings.theme === 'dark' ? '🌙' : '☀️';
+  }
+  if (settings.fontSize) {
+    document.body.style.fontSize = settings.fontSize;
+    const s = document.getElementById('fontSizeSelect');
+    if (s) s.value = settings.fontSize;
+  }
+  if (settings.accent) document.documentElement.style.setProperty('--accent', settings.accent);
+}
+
+function loadProfile() {
+  if (settings.firstName) {
+    const name = settings.firstName + (settings.lastName ? ' ' + settings.lastName : '');
+    document.getElementById('userNameDisplay').textContent = name;
+    const initial = settings.firstName[0].toUpperCase();
+    document.getElementById('userAv').textContent = initial;
+    document.getElementById('profileAv').textContent = initial;
+    document.getElementById('profileNameDisplay').textContent = name;
+    document.getElementById('firstName').value = settings.firstName || '';
+    document.getElementById('lastName').value = settings.lastName || '';
+  }
+  if (settings.email) {
+    document.getElementById('profileEmailDisplay').textContent = settings.email;
+    document.getElementById('emailField').value = settings.email;
+  }
+  if (settings.school) document.getElementById('schoolField').value = settings.school;
+  if (settings.major) document.getElementById('majorField').value = settings.major;
+  if (settings.role) document.getElementById('roleSelect').value = settings.role;
+}
+
+// ─── Sidebar toggle (ChatGPT style) ───────────────────────────────────────────
+function toggleSidebar() {
+  sidebarOpen = !sidebarOpen;
+  const sb = document.getElementById('sidebar');
+  const ov = document.getElementById('overlay');
+  const isMobile = window.innerWidth <= 768;
+  if (isMobile) {
+    // Mobile: slide in/out
+    document.body.classList.toggle('sidebar-mobile-open', sidebarOpen);
+    ov.classList.toggle('show', sidebarOpen);
+  } else {
+    // Desktop: collapse/expand with width animation
+    sb.classList.toggle('collapsed', !sidebarOpen);
+    ov.classList.remove('show');
+  }
+}
+function openSidebar()  { if (!sidebarOpen) toggleSidebar(); }
+function closeSidebar() { if (sidebarOpen) toggleSidebar(); }
+function saveSidebarPref() {
+  settings.sidebarOpen = document.getElementById('sidebarDefaultToggle').checked;
+  save();
+}
+
+// ─── Theme ────────────────────────────────────────────────────────────────────
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  document.getElementById('themeBtn').textContent = next === 'dark' ? '🌙' : '☀️';
+  document.getElementById('darkToggle').checked = next === 'dark';
+  settings.theme = next; save(); toast('Theme: ' + next);
+}
+function applyThemeToggle() {
+  const dark = document.getElementById('darkToggle').checked;
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  document.getElementById('themeBtn').textContent = dark ? '🌙' : '☀️';
+  settings.theme = dark ? 'dark' : 'light'; save();
+}
+
+// ─── Appearance ───────────────────────────────────────────────────────────────
+function applyFontSize() {
+  const v = document.getElementById('fontSizeSelect').value;
+  document.body.style.fontSize = v;
+  settings.fontSize = v; save(); toast('Font size updated');
+}
+function setAccent(color, el) {
+  document.documentElement.style.setProperty('--accent', color);
+  document.querySelectorAll('.color-pick').forEach(e => e.classList.remove('active'));
+  el.classList.add('active');
+  settings.accent = color; save(); toast('Accent color updated');
+}
+function saveAppearance() { save(); }
+
+// ─── Profile ──────────────────────────────────────────────────────────────────
+function saveProfile() {
+  settings.firstName = document.getElementById('firstName').value.trim();
+  settings.lastName  = document.getElementById('lastName').value.trim();
+  settings.email     = document.getElementById('emailField').value.trim();
+  settings.school    = document.getElementById('schoolField').value.trim();
+  settings.major     = document.getElementById('majorField').value.trim();
+  settings.role      = document.getElementById('roleSelect').value;
+  save(); loadProfile(); toast('✅ Profile saved!'); closeSettings();
+}
+function save() { localStorage.setItem('sm_settings', JSON.stringify(settings)); }
+
+// ─── Mode ─────────────────────────────────────────────────────────────────────
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll('.mode-item').forEach(e => e.classList.remove('active'));
+  const el = document.getElementById('mode-' + m);
+  if (el) el.classList.add('active');
+  const info = MODES[m];
+  document.getElementById('modeTag').textContent = info.tag;
+  document.getElementById('topbarTitle').textContent = 'StudyMind AI — ' + info.label;
+  document.getElementById('inp').placeholder = getPlaceholder(m);
+  if (window.innerWidth <= 768) closeSidebar();
+  updateBilling();
+}
+function setModeAndAsk(m, q) {
+  setMode(m);
+  document.getElementById('inp').value = q;
+  send();
+}
+function getPlaceholder(m) {
+  const ph = {
+    chat: 'Ask anything — I am your personal tutor...',
+    explain: 'What topic should I explain? e.g. "photosynthesis"',
+    homework: 'Paste your homework problem here...',
+    quiz: 'What topic should I quiz you on?',
+    flashcard: 'What subject or topic for flashcards?',
+    solve: 'Paste a math or science problem to solve...',
+    summary: 'Paste text or a topic to summarize...',
+    studyplan: 'What exam or topic do you need a study plan for?',
+    notes: 'Paste content or a topic to convert to smart notes...',
+    essay: 'Paste your essay or writing for feedback...',
+    translate: 'Type text to translate + learn (e.g. "Hello, how are you?" in Spanish)',
+    debate: 'Enter a topic to see both sides (e.g. "AI in education")',
+    suggest: 'What topic should I suggest related topics for?',
+    lessonplan: 'e.g. "Water cycle, 8th grade science, 45 minutes"',
+    rubric: 'Describe the assignment to generate a grading rubric...',
+  };
+  return ph[m] || 'Ask anything...';
+}
+
+// ─── Subject quick-switch ─────────────────────────────────────────────────────
+function setSubject(subj) {
+  document.querySelectorAll('.subj-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  const cards = SUBJECT_CARDS[subj];
+  if (!cards) return;
+  const container = document.getElementById('welcomeCards');
+  container.innerHTML = '';
+  cards.forEach(c => {
+    const div = document.createElement('div');
+    div.className = 'card';
+    div.onclick = () => { setMode('explain'); document.getElementById('inp').value = c.q; send(); };
+    div.innerHTML = `<div class="card-icon">${c.icon}</div><div class="card-title">${c.title}</div><div class="card-sub">${c.sub}</div>`;
+    container.appendChild(div);
+  });
+  // Add 6 more generic cards
+  const extras = [
+    {icon:'❓',title:'Quiz Me',sub:'Test your knowledge with AI questions',m:'quiz',q:`Quiz me on ${subj}`},
+    {icon:'🃏',title:'Flashcards',sub:'Create study cards for this subject',m:'flashcard',q:`Create flashcards for ${subj}`},
+    {icon:'📅',title:'Study Plan',sub:'Build a study schedule',m:'studyplan',q:`Create a study plan for ${subj} exam`},
+    {icon:'📓',title:'Smart Notes',sub:'Cornell-style notes from any content',m:'notes',q:`Create Cornell notes on ${subj} fundamentals`},
+    {icon:'📖',title:'Study Guide',sub:'Comprehensive review guide',m:'explain',q:`Create a comprehensive study guide for ${subj}`},
+    {icon:'💡',title:'Topic Ideas',sub:'What else should I study next?',m:'suggest',q:`Suggest related ${subj} topics I should explore`},
+  ];
+  extras.forEach(c => {
+    const div = document.createElement('div');
+    div.className = 'card';
+    div.onclick = () => { setMode(c.m); document.getElementById('inp').value = c.q; send(); };
+    div.innerHTML = `<div class="card-icon">${c.icon}</div><div class="card-title">${c.title}</div><div class="card-sub">${c.sub}</div>`;
+    container.appendChild(div);
+  });
+}
+
+// ─── New Chat ─────────────────────────────────────────────────────────────────
+function newChat() {
+  if (currentSession.length > 0) {
+    const first = currentSession.find(m => m.role === 'user');
+    if (first) saveSession(first.content);
+  }
+  currentSession = [];
+  document.getElementById('chat').innerHTML = `
+    <div class="welcome" id="welcome">
+      <div class="w-logo">��</div>
+      <h1 class="w-title">StudyMind AI</h1>
+      <p class="w-sub">What would you like to study today?</p>
+      <div class="subject-bar">
+        <button class="subj-btn" onclick="setSubject('math')">📐 Math</button>
+        <button class="subj-btn" onclick="setSubject('science')">🔬 Science</button>
+        <button class="subj-btn" onclick="setSubject('history')">📜 History</button>
+        <button class="subj-btn" onclick="setSubject('english')">📚 English</button>
+        <button class="subj-btn" onclick="setSubject('cs')">💻 CS</button>
+        <button class="subj-btn" onclick="setSubject('languages')">🌍 Languages</button>
+      </div>
+      <div class="cards" id="welcomeCards">
+        <div class="card" onclick="setModeAndAsk('homework','Solve: 2x + 5 = 13, find x')"><div class="card-icon">✏️</div><div class="card-title">Homework Help</div><div class="card-sub">Step-by-step solutions</div></div>
+        <div class="card" onclick="setModeAndAsk('quiz','Quiz me on the water cycle')"><div class="card-icon">❓</div><div class="card-title">Quiz Me</div><div class="card-sub">Test your knowledge</div></div>
+        <div class="card" onclick="setModeAndAsk('flashcard','Create flashcards for World War II')"><div class="card-icon">🃏</div><div class="card-title">Flashcards</div><div class="card-sub">Smart study cards</div></div>
+      </div>
+    </div>`;
+  msgs = 0;
+  if (window.innerWidth <= 768) closeSidebar();
+}
+
+// ─── Chat History ─────────────────────────────────────────────────────────────
+function renderHistory() {
+  const el = document.getElementById('chatHistory');
+  const empty = document.getElementById('historyEmpty');
+  el.querySelectorAll('.history-item').forEach(e => e.remove());
+  if (chatHistory.length === 0) { empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+  chatHistory.slice().reverse().forEach((h, i) => {
+    const idx = chatHistory.length - 1 - i;
+    const div = document.createElement('div');
+    div.className = 'history-item';
+    div.innerHTML = `<span class="h-icon">💬</span><div class="h-info"><div class="h-title">${esc(h.title)}</div><div class="h-time">${h.time}</div></div><button class="h-del" onclick="delHistory(event,${idx})">✕</button>`;
+    div.onclick = function(e) { if (e.target.classList.contains('h-del')) return; loadSession(idx); };
+    el.appendChild(div);
+  });
+}
+function saveSession(title) {
+  if (currentSession.length === 0) return;
+  const h = { id: Date.now(), title: title.slice(0, 40), time: new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}), msgs: currentSession };
+  chatHistory.push(h);
+  if (chatHistory.length > 30) chatHistory.shift();
+  localStorage.setItem('sm_history', JSON.stringify(chatHistory));
+  renderHistory();
+}
+function delHistory(e, i) {
+  e.stopPropagation();
+  chatHistory.splice(i, 1);
+  localStorage.setItem('sm_history', JSON.stringify(chatHistory));
+  renderHistory(); toast('Chat deleted');
+}
+function loadSession(i) {
+  const h = chatHistory[i];
+  newChat();
+  const welcome = document.getElementById('welcome');
+  if (welcome) welcome.remove();
+  h.msgs.forEach(m => {
+    if (m.role === 'user') appendUser(m.content);
+    else appendAI(m.content);
+  });
+  if (window.innerWidth <= 768) closeSidebar();
+}
+function clearAllChats() {
+  chatHistory = [];
+  localStorage.removeItem('sm_history');
+  renderHistory(); toast('🗑️ All chats cleared');
+}
+
+// ─── Input ────────────────────────────────────────────────────────────────────
+function autoResize(t) { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 200) + 'px'; }
+function handleKey(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } }
+function quickStart(q) { document.getElementById('inp').value = q; send(); }
+
+// ─── SEND ─────────────────────────────────────────────────────────────────────
+async function send() {
+  if (isBusy) return;
+  const inp = document.getElementById('inp');
+  const q = inp.value.trim();
+  if (!q) return;
+  isBusy = true;
+  inp.value = ''; inp.style.height = 'auto';
+  document.getElementById('sendBtn').disabled = true;
+
+  const welcome = document.getElementById('welcome');
+  if (welcome) welcome.remove();
+
+  appendUser(q);
+  currentSession.push({ role: 'user', content: q });
+  const tid = appendTyping();
+
+  const grade = document.getElementById('gradeSelect').value;
+  const info = MODES[mode];
+  let url = info.url;
+  let body = { message: q, mode: mode, grade_level: grade };
+
+  if (mode === 'homework')    { url = '/homework';   body = { problem: q, subject: 'general', grade_level: grade }; }
+  else if (mode === 'essay')  { url = '/essay';      body = { essay: q, grade_level: grade }; }
+  else if (mode === 'debate') { url = '/debate';     body = { topic: q }; }
+  else if (mode === 'suggest'){ url = '/suggest';    body = { topic: q }; }
+  else if (mode === 'notes')  { url = '/notes';      body = { content: q, style: 'cornell' }; }
+  else if (mode === 'translate'){url='/translate';   body = { text: q, language: 'Spanish' }; }
+  else if (mode === 'lessonplan'){url='/lessonplan'; body = { topic: q, grade: grade, duration: '45 minutes', subject: 'general' }; }
+  else if (mode === 'rubric') { url = '/rubric';     body = { assignment: q, grade: grade, points: 100 }; }
+
+  // Chat mode → streaming (words appear instantly)
+  const isStreaming = (url === '/chat');
+
+  try {
+    if (isStreaming) {
+      // ── Server-Sent Events streaming ──
+      removeTyping(tid);
+      const msgId = createStreamingMsg();
+      const res = await fetch(url, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let fullText = '';
+      let buf = '';
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buf += decoder.decode(value, { stream: true });
+        const lines = buf.split('\n');
+        buf = lines.pop(); // keep incomplete line
+        for (const line of lines) {
+          if (!line.startsWith('data: ')) continue;
+          const raw = line.slice(6).trim();
+          if (raw === '[DONE]') break;
+          try {
+            const parsed = JSON.parse(raw);
+            if (parsed.error) { appendStreamToken(msgId, '⚠️ ' + parsed.error, true); break; }
+            if (parsed.token) {
+              fullText += parsed.token;
+              appendStreamToken(msgId, parsed.token);
+            }
+          } catch {}
+        }
+      }
+      finalizeStreamingMsg(msgId, fullText);
+      currentSession.push({ role: 'assistant', content: fullText });
+    } else {
+      // ── Regular JSON fetch for other modes ──
+      const res = await fetch(url, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+      const data = await res.json();
+      removeTyping(tid);
+      const ans = data.response || data.feedback || data.essay_feedback || data.analysis || data.suggestions || data.comparison || data.problems || 'No response received.';
+      appendAI(ans);
+      currentSession.push({ role: 'assistant', content: ans });
+    }
+    msgs++; updateBilling();
+  } catch (err) {
+    removeTyping(tid);
+    appendAI('⚠️ Connection error. Is the server running on port 8080?', true);
+  }
+
+  isBusy = false;
+  document.getElementById('sendBtn').disabled = false;
+  inp.focus();
+}
+
+// ─── Message rendering ────────────────────────────────────────────────────────
+function now() { return new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); }
+
+// Create a blank streaming message bubble, return its ID
+function createStreamingMsg() {
+  const showTs = settings.timestamps !== false;
+  const chat = document.getElementById('chat');
+  const id = 'm' + Date.now();
+  const row = document.createElement('div');
+  row.className = 'row assistant';
+  row.innerHTML = `
+    <div class="ai-av">🧠</div>
+    <div class="ai-body">
+      <div class="ai-name">StudyMind AI${showTs ? ' · ' + now() : ''}</div>
+      <div class="ai-text" id="${id}"><span class="cursor">▌</span></div>
+    </div>`;
+  chat.appendChild(row);
+  chat.scrollTop = chat.scrollHeight;
+  return id;
+}
+
+// Append each streamed token into the bubble
+function appendStreamToken(id, token, isErr) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  // Remove cursor first
+  const cursor = el.querySelector('.cursor');
+  if (cursor) cursor.remove();
+  // Append text node
+  el.appendChild(document.createTextNode(token));
+  // Re-add blinking cursor
+  const c = document.createElement('span');
+  c.className = 'cursor'; c.textContent = '▌';
+  el.appendChild(c);
+  document.getElementById('chat').scrollTop = document.getElementById('chat').scrollHeight;
+}
+
+// After streaming ends: format text, add action buttons
+function finalizeStreamingMsg(id, fullText) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.innerHTML = fmt(fullText);
+  // Add action buttons
+  const acts = document.createElement('div');
+  acts.className = 'ai-acts';
+  acts.innerHTML = `
+    <button onclick="copyMsg('${id}')">📋 Copy</button>
+    <button onclick="readAloud('${id}')">🔊 Read</button>
+    <button onclick="saveToNotes('${id}')">📌 Save Note</button>`;
+  el.parentElement.appendChild(acts);
+  document.getElementById('chat').scrollTop = document.getElementById('chat').scrollHeight;
+}
+
+function appendUser(text) {
+  const showTs = settings.timestamps !== false;
+  const chat = document.getElementById('chat');
+  const row = document.createElement('div');
+  row.className = 'row user';
+  row.innerHTML = `<div><div class="user-bubble">${esc(text)}</div>${showTs ? `<div class="msg-time">${now()}</div>` : ''}</div>`;
+  chat.appendChild(row);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function appendAI(text, isErr = false) {
+  const showTs = settings.timestamps !== false;
+  const chat = document.getElementById('chat');
+  const id = 'm' + Date.now() + Math.random().toString(36).slice(2,6);
+  const row = document.createElement('div');
+  row.className = 'row assistant';
+  row.innerHTML = `
+    <div class="ai-av">🧠</div>
+    <div class="ai-body">
+      <div class="ai-name">StudyMind AI${showTs ? ' · ' + now() : ''}</div>
+      <div class="ai-text${isErr ? ' err' : ''}" id="${id}">${fmt(text)}</div>
+      <div class="ai-acts">
+        <button onclick="copyMsg('${id}')">📋 Copy</button>
+        <button onclick="readAloud('${id}')">🔊 Read</button>
+        <button onclick="saveToNotes('${id}')">📌 Save Note</button>
+      </div>
+    </div>`;
+  chat.appendChild(row);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function appendTyping() {
+  const chat = document.getElementById('chat');
+  const id = 't' + Date.now();
+  const row = document.createElement('div');
+  row.className = 'row assistant'; row.id = id;
+  row.innerHTML = `<div class="ai-av">🧠</div><div class="ai-body"><div class="ai-name">StudyMind AI</div><div class="typing"><span></span><span></span><span></span></div></div>`;
+  chat.appendChild(row);
+  chat.scrollTop = chat.scrollHeight;
+  return id;
+}
+function removeTyping(id) { const e = document.getElementById(id); if (e) e.remove(); }
+
+function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function fmt(s) {
+  s = esc(s);
+  s = s.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+  s = s.replace(/^#{1,3} (.+)$/gm, '<strong style="font-size:1.02em">$1</strong>');
+  s = s.replace(/^(📌|🔑|🎯|✅|⚠️|💡|📚|📝|📊|🌍|🔤|🎵|🔢|📖|🃏|Step \d|Q\d\.|#)/gm, '<br>$1');
+  return s;
+}
+
+// ─── Actions ──────────────────────────────────────────────────────────────────
+function copyMsg(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  navigator.clipboard.writeText(el.innerText).then(() => toast('📋 Copied!')).catch(() => toast('Copy failed'));
+}
+function readAloud(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (speechSynthesis.speaking) { speechSynthesis.cancel(); toast('⏹ Stopped'); return; }
+  const u = new SpeechSynthesisUtterance(el.innerText);
+  u.rate = 0.95; u.pitch = 1;
+  speechSynthesis.speak(u);
+  toast('🔊 Reading aloud...');
+}
+function saveToNotes(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const notes = JSON.parse(localStorage.getItem('sm_notes') || '[]');
+  notes.push({ text: el.innerText, time: new Date().toLocaleString(), mode: MODES[mode].label });
+  localStorage.setItem('sm_notes', JSON.stringify(notes));
+  toast('📌 Saved to notes! (' + notes.length + ' saved)');
+}
+
+// ─── Settings ─────────────────────────────────────────────────────────────────
+function openSettings(tab = 'profile') {
+  document.getElementById('settingsModal').classList.add('show');
+  document.getElementById('modalOverlay').classList.add('show');
+  switchTab(tab);
+}
+function closeSettings() {
+  document.getElementById('settingsModal').classList.remove('show');
+  document.getElementById('modalOverlay').classList.remove('show');
+}
+function switchTab(t) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('tab-' + t).classList.add('active');
+  const tabs = ['profile','appearance','billing','about'];
+  const el = document.querySelectorAll('.tab-btn')[tabs.indexOf(t)];
+  if (el) el.classList.add('active');
+}
+
+// ─── Logout ───────────────────────────────────────────────────────────────────
+function showLogout() { document.getElementById('logoutModal').classList.add('show'); document.getElementById('logoutOverlay').style.display = 'block'; }
+function hideLogout() { document.getElementById('logoutModal').classList.remove('show'); document.getElementById('logoutOverlay').style.display = 'none'; }
+function doLogout()   { hideLogout(); localStorage.clear(); toast('👋 Logged out!'); setTimeout(() => location.reload(), 1200); }
+
+// ─── Billing ──────────────────────────────────────────────────────────────────
+function updateBilling() {
+  const el = document.getElementById('msgUsed'); if (el) el.textContent = msgs + ' / 50';
+  const sc = document.getElementById('sessionCount'); if (sc) sc.textContent = chatHistory.length;
+  const fm = document.getElementById('favMode'); if (fm) fm.textContent = MODES[mode].label;
+}
+
+// ─── Toast ────────────────────────────────────────────────────────────────────
+let toastTimer;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+// ─── Start ────────────────────────────────────────────────────────────────────
+init();
+</script>
+</body>
+</html>
