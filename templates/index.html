@@ -71,6 +71,20 @@
 
   <div class="sidebar-divider"></div>
 
+  <!-- Power Tools -->
+  <div class="sec-label">⚡ Power Tools</div>
+  <div class="mode-list">
+    <div class="mode-item" id="mode-timeline"    onclick="setMode('timeline')">   <span>📅</span><span class="mode-text">Timeline</span></div>
+    <div class="mode-item" id="mode-vocabulary"  onclick="setMode('vocabulary')"> <span>🔤</span><span class="mode-text">Vocabulary</span></div>
+    <div class="mode-item" id="mode-sciencelab"  onclick="setMode('sciencelab')"> <span>🔬</span><span class="mode-text">Science Lab</span></div>
+    <div class="mode-item" id="mode-readingguide"onclick="setMode('readingguide')"><span>📚</span><span class="mode-text">Reading Guide</span></div>
+    <div class="mode-item" id="mode-codinghelp"  onclick="setMode('codinghelp')"> <span>💻</span><span class="mode-text">Coding Help</span></div>
+    <div class="mode-item" id="mode-testprep"    onclick="setMode('testprep')">   <span>🎯</span><span class="mode-text">Test Prep</span></div>
+    <div class="mode-item" id="mode-mindmap"     onclick="setMode('mindmap')">    <span>🧠</span><span class="mode-text">Mind Map</span></div>
+  </div>
+
+  <div class="sidebar-divider"></div>
+
   <!-- Grade Level -->
   <div class="sec-label">Grade Level</div>
   <select class="grade-select" id="gradeSelect">
@@ -398,6 +412,13 @@ const MODES = {
   suggest:      {tag:'💡 Suggest',         label:'Suggest',         url:'/suggest'},
   lessonplan:   {tag:'📋 Lesson Plan',     label:'Lesson Plan',     url:'/lessonplan'},
   rubric:       {tag:'📊 Rubric',          label:'Grade Rubric',    url:'/rubric'},
+  timeline:     {tag:'📅 Timeline',        label:'Timeline Builder',url:'/timeline'},
+  vocabulary:   {tag:'🔤 Vocabulary',      label:'Vocabulary',      url:'/vocabulary'},
+  sciencelab:   {tag:'🔬 Science Lab',     label:'Science Lab',     url:'/science_lab'},
+  readingguide: {tag:'📚 Reading Guide',   label:'Reading Guide',   url:'/reading_guide'},
+  codinghelp:   {tag:'💻 Coding Help',     label:'Coding Help',     url:'/coding_help'},
+  testprep:     {tag:'🎯 Test Prep',       label:'Test Prep',       url:'/test_prep'},
+  mindmap:      {tag:'🧠 Mind Map',        label:'Mind Map',        url:'/mindmap'},
 };
 
 const SUBJECT_CARDS = {
@@ -608,6 +629,13 @@ function getPlaceholder(m) {
     suggest:      'What topic should I suggest related topics for?',
     lessonplan:   'e.g. "Water cycle, 8th grade science, 45 minutes"',
     rubric:       'Describe the assignment for a grading rubric...',
+    timeline:     'Enter a historical topic or event... e.g. "World War II" or "The Roman Empire"',
+    vocabulary:   'Enter a subject or topic for vocabulary... e.g. "Cell Biology" or "The French Revolution"',
+    sciencelab:   'Describe a concept for a lab activity... e.g. "osmosis" or "Newton\'s laws"',
+    readingguide: 'Enter book title or paste a passage... e.g. "To Kill a Mockingbird"',
+    codinghelp:   'Paste your code or describe what you need... e.g. "Explain this Python function:"',
+    testprep:     'What exam are you preparing for? e.g. "SAT Math" or "AP Biology" or "Midterm Exam"',
+    mindmap:      'Enter any topic for a structured mind map... e.g. "Photosynthesis" or "The Civil War"',
   };
   return ph[m] || 'Ask anything...';
 }
@@ -763,6 +791,13 @@ async function send() {
   else if (mode === 'translate'){url='/translate';   body = { text: q, language: 'Spanish' }; }
   else if (mode === 'lessonplan'){url='/lessonplan'; body = { topic: q, grade: grade, duration: '45 minutes', subject: 'general' }; }
   else if (mode === 'rubric') { url = '/rubric';     body = { assignment: q, grade: grade, points: 100 }; }
+  else if (mode === 'timeline')    { url = '/timeline';     body = { topic: q, grade_level: grade }; }
+  else if (mode === 'vocabulary')  { url = '/vocabulary';   body = { topic: q, grade_level: grade, count: 10 }; }
+  else if (mode === 'sciencelab')  { url = '/science_lab';  body = { concept: q, grade_level: grade, lab_type: 'hands-on experiment' }; }
+  else if (mode === 'readingguide'){ url = '/reading_guide'; body = { text: q, grade_level: grade }; }
+  else if (mode === 'codinghelp')  { url = '/coding_help';  body = { code: q, language: 'Python', task: 'explain', grade_level: grade }; }
+  else if (mode === 'testprep')    { url = '/test_prep';    body = { exam: q, grade_level: grade, days_until: 7 }; }
+  else if (mode === 'mindmap')     { url = '/mindmap';      body = { topic: q, grade_level: grade }; }
 
   // Chat mode → streaming (words appear instantly)
   const isStreaming = (url === '/chat');

@@ -789,19 +789,337 @@ def health():
         "features": 26,
         "builder": "Abhishek Ashok Deshmukh — UW Bothell",
         "challenge": "OpenAI Build Week 2026", "track": "Education",
+        "features": 33,
+        "version": "6.0",
         "routes": ["/chat", "/homework", "/quiz_adaptive", "/explain_concept",
                    "/writing_coach", "/research_helper", "/math_tutor",
                    "/career_advisor", "/essay", "/debate", "/suggest",
                    "/notes", "/translate", "/lessonplan", "/rubric",
-                   "/practice", "/compare", "/quiz/grade"]
+                   "/practice", "/compare", "/quiz/grade",
+                   "/timeline", "/vocabulary", "/science_lab",
+                   "/reading_guide", "/coding_help", "/test_prep", "/mindmap"]
     })
+
+
+@app.route("/timeline", methods=["POST"])
+def timeline():
+    """Generate visual text timeline for any historical topic"""
+    data = request.json
+    topic = data.get("topic", "").strip()
+    grade = data.get("grade_level", "high school")
+    if not topic:
+        return jsonify({"error": "Topic required"}), 400
+    prompt = f"""Create a detailed chronological timeline for: "{topic}" — for a {grade} student.
+
+📅 **TIMELINE: {topic.upper()}**
+
+Format each event exactly like this:
+━━━━━━━━━━━━━━━━━━━━━━━━━
+📌 **[YEAR/DATE]** — [Event Name]
+📖 What happened: [2-3 sentence description]
+💥 Why it mattered: [impact and significance]
+🔗 Led to: [what came next]
+━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Include 8-10 key events minimum, in chronological order.
+
+After the timeline add:
+🎯 **KEY THEMES** (3 overarching patterns across this timeline)
+❓ **EXAM QUESTIONS** likely to appear about this topic (3 questions)
+💡 **MEMORY TRICK** to remember the order of events"""
+    try:
+        response = client.chat.completions.create(
+            model=MODEL,
+            messages=[{"role": "system", "content": "You are a history expert who creates clear, engaging timelines for students."},
+                      {"role": "user", "content": prompt}],
+            temperature=0.5, max_tokens=1400
+        )
+        return jsonify({"response": response.choices[0].message.content, "model": MODEL})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/vocabulary", methods=["POST"])
+def vocabulary():
+    """Build a complete vocabulary lesson for any subject"""
+    data = request.json
+    topic = data.get("topic", "").strip()
+    grade = data.get("grade_level", "high school")
+    count = min(int(data.get("count", 10)), 15)
+    if not topic:
+        return jsonify({"error": "Topic required"}), 400
+    prompt = f"""Create a complete vocabulary lesson with {count} key terms for "{topic}" — {grade} level.
+
+📚 **VOCABULARY: {topic.upper()}**
+
+For EACH term use this format:
+━━━━━━━━━━━━━━━━━━━━━━━━━
+🔤 **[TERM]** *(pronunciation if needed)*
+📖 Definition: [clear, grade-appropriate definition]
+🌍 Example: [real-world sentence using the term]
+🔗 Related words: [2-3 synonyms or related terms]
+🧠 Memory tip: [mnemonic or trick to remember it]
+━━━━━━━━━━━━━━━━━━━━━━━━━
+
+After all terms:
+📝 **QUICK QUIZ** — Fill in the blank (5 questions using the terms)
+🃏 **STUDY TIP** for memorizing this vocabulary set"""
+    try:
+        response = client.chat.completions.create(
+            model=MODEL,
+            messages=[{"role": "system", "content": "You are an expert vocabulary teacher who makes words memorable and easy to understand."},
+                      {"role": "user", "content": prompt}],
+            temperature=0.6, max_tokens=1400
+        )
+        return jsonify({"response": response.choices[0].message.content, "model": MODEL})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/science_lab", methods=["POST"])
+def science_lab():
+    """Design a complete science experiment or lab activity"""
+    data = request.json
+    concept = data.get("concept", "").strip()
+    grade = data.get("grade_level", "high school")
+    lab_type = data.get("lab_type", "hands-on experiment")
+    if not concept:
+        return jsonify({"error": "Concept required"}), 400
+    prompt = f"""Design a complete {lab_type} for "{concept}" — {grade} level.
+
+🔬 **SCIENCE LAB: {concept.upper()}**
+
+🎯 **Learning Objectives** (3 things students will understand after this lab)
+
+📋 **Materials Needed** (household or classroom items, keep it cheap/accessible)
+
+⚠️ **Safety Precautions** (important warnings)
+
+📝 **Background Knowledge** (what students need to know before starting — 1 paragraph)
+
+🧪 **Procedure** (numbered steps, very clear and detailed)
+1. ...
+2. ...
+[continue...]
+
+📊 **Data Collection Table** (what to record — format as a table)
+
+❓ **Analysis Questions** (5 questions students answer after the lab)
+
+💡 **Expected Results** (what should happen and why — the science explanation)
+
+🌍 **Real-World Connection** (where this concept appears in everyday life)
+
+🔄 **Extension Challenge** (for advanced students — what to try next)"""
+    try:
+        response = client.chat.completions.create(
+            model=MODEL,
+            messages=[{"role": "system", "content": "You are an expert science teacher who designs engaging, safe, and educational lab activities."},
+                      {"role": "user", "content": prompt}],
+            temperature=0.6, max_tokens=1400
+        )
+        return jsonify({"response": response.choices[0].message.content, "model": MODEL})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/reading_guide", methods=["POST"])
+def reading_guide():
+    """Create a complete reading guide for any book or article"""
+    data = request.json
+    text = data.get("text", "").strip()
+    grade = data.get("grade_level", "high school")
+    if not text:
+        return jsonify({"error": "Book title or passage required"}), 400
+    prompt = f"""Create a comprehensive reading guide for: "{text}" — {grade} level.
+
+📚 **READING GUIDE: {text.upper()}**
+
+📖 **Overview & Context** (2-3 sentences — background on the work)
+
+🎭 **Characters / Key Figures**
+[For each: name, role, key traits, significance]
+
+🗺️ **Plot Summary / Main Arguments** (by section or chapter — concise)
+
+🌟 **Major Themes** (5 themes with textual evidence and explanation)
+
+✍️ **Author's Purpose & Style**
+- Writing style: [describe]
+- Tone: [identify and explain]
+- Literary devices used: [list with examples]
+
+❓ **Discussion Questions** (8 thought-provoking questions at different Bloom's levels)
+
+📝 **Essay Prompts** (3 strong essay topics with suggested thesis directions)
+
+🔗 **Connections** (to other texts, history, current events, or students' lives)
+
+📊 **Vocabulary** (10 key words from the text with definitions)
+
+✅ **Reading Comprehension Quiz** (5 multiple choice questions with answers)"""
+    try:
+        response = client.chat.completions.create(
+            model=MODEL,
+            messages=[{"role": "system", "content": "You are an expert English teacher and literary scholar who creates thorough, engaging reading guides."},
+                      {"role": "user", "content": prompt}],
+            temperature=0.6, max_tokens=1400
+        )
+        return jsonify({"response": response.choices[0].message.content, "model": MODEL})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/coding_help", methods=["POST"])
+def coding_help():
+    """Programming tutor — explain, debug, or teach coding concepts"""
+    data = request.json
+    code_or_concept = data.get("code", "").strip()
+    language = data.get("language", "Python")
+    task = data.get("task", "explain")  # explain, debug, write, review
+    grade = data.get("grade_level", "high school")
+    if not code_or_concept:
+        return jsonify({"error": "Code or concept required"}), 400
+
+    task_prompts = {
+        "explain": f"Explain this {language} code step by step for a {grade} student:\n\n```{language}\n{code_or_concept}\n```\n\nFor EACH line or block: what it does, why it's there, and what would happen without it.",
+        "debug": f"Debug this {language} code for a {grade} student:\n\n```{language}\n{code_or_concept}\n```\n\n🐛 Find ALL bugs\n✅ Show the corrected code\n💡 Explain each fix\n⚠️ Common mistakes to avoid",
+        "write": f"Write {language} code for this task (explain to a {grade} student): {code_or_concept}\n\nProvide: working code + line-by-line explanation + how to test it",
+        "review": f"Code review this {language} code for a {grade} student:\n\n```{language}\n{code_or_concept}\n```\n\nCover: correctness, efficiency, readability, best practices, improvements"
+    }
+    prompt = task_prompts.get(task, task_prompts["explain"])
+    full_prompt = f"""{prompt}
+
+Always include:
+🎯 **What This Code Does** (1-sentence summary)
+📝 **Line-by-Line Breakdown**
+✅ **Working Example Output**
+🧪 **How to Test It**
+🚀 **How to Improve It** (next steps)
+📚 **Key Concept** (the programming idea being demonstrated)"""
+    try:
+        response = client.chat.completions.create(
+            model=MODEL,
+            messages=[{"role": "system", "content": f"You are an expert {language} programming tutor who teaches clearly with examples. Always show complete, runnable code."},
+                      {"role": "user", "content": full_prompt}],
+            temperature=0.4, max_tokens=1400
+        )
+        return jsonify({"response": response.choices[0].message.content, "model": MODEL, "language": language})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/test_prep", methods=["POST"])
+def test_prep():
+    """Full test preparation session for any exam"""
+    data = request.json
+    exam = data.get("exam", "").strip()
+    grade = data.get("grade_level", "high school")
+    days = data.get("days_until", 7)
+    if not exam:
+        return jsonify({"error": "Exam name required"}), 400
+    prompt = f"""Create a complete test preparation guide for: "{exam}" — {grade} level, {days} days away.
+
+🎯 **TEST PREP: {exam.upper()}**
+
+📊 **EXAM OVERVIEW**
+- Format: [question types, sections, time limit]
+- What's tested: [main topics and their weight]
+- Passing score: [if known] / Scoring: [how it works]
+
+📅 **{days}-DAY STUDY SCHEDULE**
+[Day-by-day plan with specific topics and time per day]
+
+🔑 **MUST-KNOW TOPICS** (the highest-priority content)
+[10 most important topics ranked by likelihood of appearing]
+
+📝 **PRACTICE QUESTIONS** (10 questions in the style of this exam)
+[Include answers and explanations]
+
+💡 **PROVEN TEST STRATEGIES**
+- Before the exam: [5 tips]
+- During the exam: [5 tips]
+- Common traps to avoid: [3 specific pitfalls]
+
+🧠 **MEMORY AIDS** (mnemonics for the hardest concepts)
+
+⚡ **LAST-DAY REVIEW** (what to focus on the night before)
+
+🍎 **DAY-OF CHECKLIST** (what to do morning of the exam)"""
+    try:
+        response = client.chat.completions.create(
+            model=MODEL,
+            messages=[{"role": "system", "content": "You are an expert test prep tutor who has helped thousands of students ace their exams."},
+                      {"role": "user", "content": prompt}],
+            temperature=0.6, max_tokens=1400
+        )
+        return jsonify({"response": response.choices[0].message.content, "model": MODEL})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/mindmap", methods=["POST"])
+def mindmap():
+    """Generate a structured text mind map for any topic"""
+    data = request.json
+    topic = data.get("topic", "").strip()
+    grade = data.get("grade_level", "high school")
+    if not topic:
+        return jsonify({"error": "Topic required"}), 400
+    prompt = f"""Create a comprehensive text-based mind map for "{topic}" — {grade} level.
+
+🧠 **MIND MAP: {topic.upper()}**
+
+Use this hierarchical format:
+
+🌟 **{topic}** ← CENTRAL TOPIC
+│
+├── 🔵 **[Main Branch 1]**
+│   ├── • [Sub-topic 1.1] — [brief explanation]
+│   ├── • [Sub-topic 1.2] — [brief explanation]
+│   └── • [Sub-topic 1.3] — [brief explanation]
+│
+├── 🟢 **[Main Branch 2]**
+│   ├── • [Sub-topic 2.1] — [brief explanation]
+│   ├── • [Sub-topic 2.2] — [brief explanation]
+│   └── • [Sub-topic 2.3] — [brief explanation]
+│
+├── 🟡 **[Main Branch 3]**
+│   ├── • [Sub-topic 3.1] — [brief explanation]
+│   └── • [Sub-topic 3.2] — [brief explanation]
+│
+├── 🟠 **[Main Branch 4]**
+│   ├── • [Sub-topic 4.1] — [brief explanation]
+│   └── • [Sub-topic 4.2] — [brief explanation]
+│
+└── 🔴 **[Main Branch 5]**
+    ├── • [Sub-topic 5.1] — [brief explanation]
+    └── • [Sub-topic 5.2] — [brief explanation]
+
+Create 5-6 main branches with 3-4 sub-topics each.
+
+After the mind map:
+🔗 **KEY CONNECTIONS** (how the branches relate to each other — 3 insights)
+📌 **CORE TAKEAWAY** (the single most important idea in this mind map)
+💡 **HOW TO USE THIS MIND MAP** for studying"""
+    try:
+        response = client.chat.completions.create(
+            model=MODEL,
+            messages=[{"role": "system", "content": "You are an expert educator who creates clear, comprehensive mind maps that help students visualize connections between concepts."},
+                      {"role": "user", "content": prompt}],
+            temperature=0.6, max_tokens=1200
+        )
+        return jsonify({"response": response.choices[0].message.content, "model": MODEL})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
 
 if __name__ == "__main__":
     print("\n" + "="*60)
-    print("  🧠  StudyMind AI v5.0 — OpenAI Build Week 2026")
+    print("  🧠  StudyMind AI v6.0 — OpenAI Build Week 2026")
     print("  Track: Education | Builder: Abhishek Ashok Deshmukh")
-    print("  UW Bothell | 26 AI Features | Streaming Enabled")
+    print("  UW Bothell | 33 AI Features | Streaming Enabled")
     print("  🚀  Open → http://localhost:8080")
     print("="*60 + "\n")
+    app.run(debug=True, port=8080)
     app.run(debug=True, port=8080)
