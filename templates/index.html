@@ -39,19 +39,25 @@
   <!-- Study Modes -->
   <div class="sec-label">🎓 Student Tools</div>
   <div class="mode-list">
-    <div class="mode-item active" id="mode-chat" onclick="setMode('chat')"><span>💬</span><span class="mode-text">Chat Tutor</span></div>
-    <div class="mode-item" id="mode-explain" onclick="setMode('explain')"><span>��</span><span class="mode-text">Explain</span></div>
-    <div class="mode-item" id="mode-homework" onclick="setMode('homework')"><span>✏️</span><span class="mode-text">Homework Help</span></div>
-    <div class="mode-item" id="mode-quiz" onclick="setMode('quiz')"><span>❓</span><span class="mode-text">Quiz Me</span></div>
-    <div class="mode-item" id="mode-flashcard" onclick="setMode('flashcard')"><span>🃏</span><span class="mode-text">Flashcards</span></div>
-    <div class="mode-item" id="mode-solve" onclick="setMode('solve')"><span>🔢</span><span class="mode-text">Solve Problems</span></div>
-    <div class="mode-item" id="mode-summary" onclick="setMode('summary')"><span>📝</span><span class="mode-text">Summarize</span></div>
-    <div class="mode-item" id="mode-studyplan" onclick="setMode('studyplan')"><span>📅</span><span class="mode-text">Study Plan</span></div>
-    <div class="mode-item" id="mode-notes" onclick="setMode('notes')"><span>📓</span><span class="mode-text">Smart Notes</span></div>
-    <div class="mode-item" id="mode-essay" onclick="setMode('essay')"><span>✍️</span><span class="mode-text">Essay Help</span></div>
-    <div class="mode-item" id="mode-translate" onclick="setMode('translate')"><span>🌍</span><span class="mode-text">Language Learn</span></div>
-    <div class="mode-item" id="mode-debate" onclick="setMode('debate')"><span>⚖️</span><span class="mode-text">Debate Both Sides</span></div>
-    <div class="mode-item" id="mode-suggest" onclick="setMode('suggest')"><span>💡</span><span class="mode-text">Topic Suggestions</span></div>
+    <div class="mode-item active" id="mode-chat"         onclick="setMode('chat')">        <span>💬</span><span class="mode-text">Chat Tutor</span></div>
+    <div class="mode-item"        id="mode-explain"      onclick="setMode('explain')">     <span>📖</span><span class="mode-text">Explain</span></div>
+    <div class="mode-item"        id="mode-deepexplain"  onclick="setMode('deepexplain')"> <span>🔭</span><span class="mode-text">Deep Explain</span></div>
+    <div class="mode-item"        id="mode-homework"     onclick="setMode('homework')">    <span>✏️</span><span class="mode-text">Homework Help</span></div>
+    <div class="mode-item"        id="mode-mathtutor"    onclick="setMode('mathtutor')">   <span>🔢</span><span class="mode-text">Math Tutor</span></div>
+    <div class="mode-item"        id="mode-quiz"         onclick="setMode('quiz')">        <span>❓</span><span class="mode-text">Quiz Me</span></div>
+    <div class="mode-item"        id="mode-adaptivequiz" onclick="setMode('adaptivequiz')"><span>🎯</span><span class="mode-text">Adaptive Quiz</span></div>
+    <div class="mode-item"        id="mode-flashcard"    onclick="setMode('flashcard')">   <span>🃏</span><span class="mode-text">Flashcards</span></div>
+    <div class="mode-item"        id="mode-solve"        onclick="setMode('solve')">       <span>⚡</span><span class="mode-text">Solve</span></div>
+    <div class="mode-item"        id="mode-summary"      onclick="setMode('summary')">     <span>📝</span><span class="mode-text">Summarize</span></div>
+    <div class="mode-item"        id="mode-studyplan"    onclick="setMode('studyplan')">   <span>📅</span><span class="mode-text">Study Plan</span></div>
+    <div class="mode-item"        id="mode-notes"        onclick="setMode('notes')">       <span>📓</span><span class="mode-text">Smart Notes</span></div>
+    <div class="mode-item"        id="mode-writingcoach" onclick="setMode('writingcoach')"><span>✍️</span><span class="mode-text">Writing Coach</span></div>
+    <div class="mode-item"        id="mode-research"     onclick="setMode('research')">    <span>🔬</span><span class="mode-text">Research Helper</span></div>
+    <div class="mode-item"        id="mode-essay"        onclick="setMode('essay')">       <span>📄</span><span class="mode-text">Essay Feedback</span></div>
+    <div class="mode-item"        id="mode-translate"    onclick="setMode('translate')">   <span>🌍</span><span class="mode-text">Language Learn</span></div>
+    <div class="mode-item"        id="mode-debate"       onclick="setMode('debate')">      <span>⚖️</span><span class="mode-text">Debate Both Sides</span></div>
+    <div class="mode-item"        id="mode-career"       onclick="setMode('career')">      <span>🚀</span><span class="mode-text">Career Advisor</span></div>
+    <div class="mode-item"        id="mode-suggest"      onclick="setMode('suggest')">     <span>💡</span><span class="mode-text">Topic Suggestions</span></div>
   </div>
 
   <div class="sidebar-divider"></div>
@@ -60,7 +66,7 @@
   <div class="sec-label">👩‍🏫 Teacher Tools</div>
   <div class="mode-list">
     <div class="mode-item" id="mode-lessonplan" onclick="setMode('lessonplan')"><span>📋</span><span class="mode-text">Lesson Plan</span></div>
-    <div class="mode-item" id="mode-rubric" onclick="setMode('rubric')"><span>📊</span><span class="mode-text">Grade Rubric</span></div>
+    <div class="mode-item" id="mode-rubric"     onclick="setMode('rubric')">    <span>📊</span><span class="mode-text">Grade Rubric</span></div>
   </div>
 
   <div class="sidebar-divider"></div>
@@ -371,21 +377,27 @@
 <script>
 // ─── Constants ────────────────────────────────────────────────────────────────
 const MODES = {
-  chat:       {tag:'💬 Chat Tutor',   label:'Chat Tutor',   url:'/chat'},
-  explain:    {tag:'📖 Explain',      label:'Explain',      url:'/chat'},
-  homework:   {tag:'✏️ Homework',     label:'Homework Help',url:'/homework'},
-  quiz:       {tag:'❓ Quiz',         label:'Quiz Me',      url:'/chat'},
-  flashcard:  {tag:'🃏 Flashcard',    label:'Flashcards',   url:'/chat'},
-  solve:      {tag:'🔢 Solve',        label:'Solve',        url:'/chat'},
-  summary:    {tag:'📝 Summary',      label:'Summarize',    url:'/chat'},
-  studyplan:  {tag:'📅 Study Plan',   label:'Study Plan',   url:'/chat'},
-  notes:      {tag:'📓 Smart Notes',  label:'Smart Notes',  url:'/notes'},
-  essay:      {tag:'✍️ Essay',        label:'Essay Help',   url:'/essay'},
-  translate:  {tag:'🌍 Language',     label:'Language Learn',url:'/translate'},
-  debate:     {tag:'⚖️ Debate',       label:'Debate',       url:'/debate'},
-  suggest:    {tag:'💡 Suggest',      label:'Suggest',      url:'/suggest'},
-  lessonplan: {tag:'📋 Lesson Plan',  label:'Lesson Plan',  url:'/lessonplan'},
-  rubric:     {tag:'📊 Rubric',       label:'Grade Rubric', url:'/rubric'},
+  chat:         {tag:'💬 Chat Tutor',      label:'Chat Tutor',      url:'/chat'},
+  explain:      {tag:'📖 Explain',         label:'Explain',         url:'/chat'},
+  deepexplain:  {tag:'🔭 Deep Explain',    label:'Deep Explain',    url:'/explain_concept'},
+  homework:     {tag:'✏️ Homework',        label:'Homework Help',   url:'/homework'},
+  mathtutor:    {tag:'🔢 Math Tutor',      label:'Math Tutor',      url:'/math_tutor'},
+  quiz:         {tag:'❓ Quiz',            label:'Quiz Me',         url:'/chat'},
+  adaptivequiz: {tag:'🎯 Adaptive Quiz',   label:'Adaptive Quiz',   url:'/quiz_adaptive'},
+  flashcard:    {tag:'🃏 Flashcard',       label:'Flashcards',      url:'/chat'},
+  solve:        {tag:'⚡ Solve',           label:'Solve',           url:'/chat'},
+  summary:      {tag:'📝 Summary',         label:'Summarize',       url:'/chat'},
+  studyplan:    {tag:'📅 Study Plan',      label:'Study Plan',      url:'/chat'},
+  notes:        {tag:'📓 Smart Notes',     label:'Smart Notes',     url:'/notes'},
+  writingcoach: {tag:'✍️ Writing Coach',   label:'Writing Coach',   url:'/writing_coach'},
+  research:     {tag:'🔬 Research',        label:'Research Helper', url:'/research_helper'},
+  essay:        {tag:'📄 Essay',           label:'Essay Feedback',  url:'/essay'},
+  translate:    {tag:'🌍 Language',        label:'Language Learn',  url:'/translate'},
+  debate:       {tag:'⚖️ Debate',          label:'Debate',          url:'/debate'},
+  career:       {tag:'🚀 Career',          label:'Career Advisor',  url:'/career_advisor'},
+  suggest:      {tag:'💡 Suggest',         label:'Suggest',         url:'/suggest'},
+  lessonplan:   {tag:'📋 Lesson Plan',     label:'Lesson Plan',     url:'/lessonplan'},
+  rubric:       {tag:'📊 Rubric',          label:'Grade Rubric',    url:'/rubric'},
 };
 
 const SUBJECT_CARDS = {
@@ -575,21 +587,27 @@ function setModeAndAsk(m, q) {
 }
 function getPlaceholder(m) {
   const ph = {
-    chat: 'Ask anything — I am your personal tutor...',
-    explain: 'What topic should I explain? e.g. "photosynthesis"',
-    homework: 'Paste your homework problem here...',
-    quiz: 'What topic should I quiz you on?',
-    flashcard: 'What subject or topic for flashcards?',
-    solve: 'Paste a math or science problem to solve...',
-    summary: 'Paste text or a topic to summarize...',
-    studyplan: 'What exam or topic do you need a study plan for?',
-    notes: 'Paste content or a topic to convert to smart notes...',
-    essay: 'Paste your essay or writing for feedback...',
-    translate: 'Type text to translate + learn (e.g. "Hello, how are you?" in Spanish)',
-    debate: 'Enter a topic to see both sides (e.g. "AI in education")',
-    suggest: 'What topic should I suggest related topics for?',
-    lessonplan: 'e.g. "Water cycle, 8th grade science, 45 minutes"',
-    rubric: 'Describe the assignment to generate a grading rubric...',
+    chat:         'Ask anything — I am your personal AI tutor...',
+    explain:      'What topic should I explain? e.g. "photosynthesis"',
+    deepexplain:  'Enter a concept for a deep multi-angle explanation... e.g. "gravity"',
+    homework:     'Paste your homework problem here...',
+    mathtutor:    'Type a math problem... e.g. "Integrate x² + 3x dx"',
+    quiz:         'What topic should I quiz you on?',
+    adaptivequiz: 'What topic for an adaptive quiz with detailed feedback?',
+    flashcard:    'What subject or topic for flashcards?',
+    solve:        'Paste a problem to solve step by step...',
+    summary:      'Paste text or a topic to summarize...',
+    studyplan:    'What exam or topic do you need a study plan for?',
+    notes:        'Paste content or a topic to convert to Cornell notes...',
+    writingcoach: 'Paste your essay, paragraph, or writing for full coaching...',
+    research:     'Enter your research paper topic... e.g. "climate change and agriculture"',
+    essay:        'Paste your essay for detailed AI feedback...',
+    translate:    'Type text to translate + learn (e.g. "Hello, how are you?" in Spanish)',
+    debate:       'Enter a topic to see both sides... e.g. "AI in education"',
+    career:       'What field or career interests you? e.g. "computer science" or "medicine"',
+    suggest:      'What topic should I suggest related topics for?',
+    lessonplan:   'e.g. "Water cycle, 8th grade science, 45 minutes"',
+    rubric:       'Describe the assignment for a grading rubric...',
   };
   return ph[m] || 'Ask anything...';
 }
@@ -731,7 +749,13 @@ async function send() {
   let url = info.url;
   let body = { message: q, mode: mode, grade_level: grade };
 
-  if (mode === 'homework')    { url = '/homework';   body = { problem: q, subject: 'general', grade_level: grade }; }
+  if (mode === 'homework')     { url = '/homework';        body = { problem: q, subject: 'general', grade_level: grade }; }
+  else if (mode === 'mathtutor')    { url = '/math_tutor';     body = { problem: q, grade_level: grade }; }
+  else if (mode === 'deepexplain')  { url = '/explain_concept';body = { concept: q, grade_level: grade }; }
+  else if (mode === 'adaptivequiz') { url = '/quiz_adaptive';  body = { topic: q, difficulty: 'medium', grade_level: grade, count: 5 }; }
+  else if (mode === 'writingcoach') { url = '/writing_coach';  body = { text: q, type: 'essay', grade_level: grade }; }
+  else if (mode === 'research')     { url = '/research_helper';body = { topic: q, paper_type: 'research paper', grade_level: grade }; }
+  else if (mode === 'career')       { url = '/career_advisor'; body = { interest: q, grade_level: grade }; }
   else if (mode === 'essay')  { url = '/essay';      body = { essay: q, grade_level: grade }; }
   else if (mode === 'debate') { url = '/debate';     body = { topic: q }; }
   else if (mode === 'suggest'){ url = '/suggest';    body = { topic: q }; }

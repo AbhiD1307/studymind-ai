@@ -487,22 +487,321 @@ Add: 🎯 **Learning Objectives Assessed** and 💡 **Teacher Notes**"""
         return jsonify({"error": str(e)}), 500
 
 
+@app.route("/explain_concept", methods=["POST"])
+def explain_concept():
+    """Deep multi-angle explanation: ELI5, analogy, diagram, history, applications"""
+    data = request.json
+    concept = data.get("concept", "").strip()
+    grade = data.get("grade_level", "high school")
+    if not concept:
+        return jsonify({"error": "Concept required"}), 400
+    prompt = f"""Give a comprehensive multi-angle explanation of "{concept}" for a {grade} student.
+
+🎯 **One-Sentence Definition**
+📖 **Simple Explanation** (plain English, no jargon)
+🧒 **ELI5** (explain like I'm 5 years old — use a fun story or toy analogy)
+🔬 **Technical Explanation** (for the grade level)
+🌍 **Real-World Applications** (3 examples students see in daily life)
+📊 **Key Facts & Numbers** (important statistics or measurements)
+🔗 **How It Connects** to: [2 related concepts they already know]
+❓ **Common Misconceptions** (1-2 things students get wrong)
+🧠 **Memory Trick** to never forget this concept
+📚 **Go Deeper** (1 book, 1 YouTube channel, 1 website to learn more)"""
+    try:
+        response = client.chat.completions.create(
+            model=MODEL,
+            messages=[{"role": "system", "content": "You are a world-class educator who makes any concept crystal clear."},
+                      {"role": "user", "content": prompt}],
+            temperature=0.6, max_tokens=1200
+        )
+        return jsonify({"response": response.choices[0].message.content, "model": MODEL})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/quiz_adaptive", methods=["POST"])
+def quiz_adaptive():
+    """Adaptive quiz — adjusts difficulty, gives detailed feedback on each answer"""
+    data = request.json
+    topic = data.get("topic", "").strip()
+    difficulty = data.get("difficulty", "medium")
+    grade = data.get("grade_level", "high school")
+    count = min(int(data.get("count", 5)), 10)
+    if not topic:
+        return jsonify({"error": "Topic required"}), 400
+    prompt = f"""Create a {count}-question {difficulty} multiple-choice quiz on "{topic}" for {grade} students.
+
+For EACH question use EXACTLY this format:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+**Q[N]. [Question]** [{difficulty.upper()}]
+A) [option]
+B) [option]
+C) [option]
+D) [option]
+
+✅ **Correct Answer:** [Letter]) [Full answer text]
+💡 **Why:** [2-sentence explanation of why this is correct]
+❌ **Common Mistake:** [what students often choose instead and why it's wrong]
+📚 **Concept:** [the key idea being tested]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+After all questions, add:
+🎯 **KEY TOPICS COVERED:** [bullet list]
+📖 **STUDY TIP:** [one specific tip for mastering this topic]"""
+    try:
+        response = client.chat.completions.create(
+            model=MODEL,
+            messages=[{"role": "system", "content": "You are an expert educator creating pedagogically sound assessments."},
+                      {"role": "user", "content": prompt}],
+            temperature=0.7, max_tokens=1800
+        )
+        return jsonify({"response": response.choices[0].message.content, "model": MODEL})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/writing_coach", methods=["POST"])
+def writing_coach():
+    """Full writing coach: structure, argument, style, grammar, rewrite suggestions"""
+    data = request.json
+    text = data.get("text", "").strip()
+    writing_type = data.get("type", "essay")  # essay, paragraph, thesis, outline
+    grade = data.get("grade_level", "high school")
+    if not text:
+        return jsonify({"error": "Text required"}), 400
+    prompt = f"""Act as a professional writing coach reviewing this {grade} {writing_type}:
+
+---
+{text[:3000]}
+---
+
+Provide a FULL coaching session:
+
+📊 **OVERALL SCORE: [X/10]** — [one-line verdict]
+
+**STRENGTHS** ✅
+1. [specific strength with quote from text]
+2. [specific strength with quote from text]
+3. [specific strength with quote from text]
+
+**AREAS TO IMPROVE** ⚠️
+1. [specific issue with quote from text + how to fix]
+2. [specific issue with quote from text + how to fix]
+3. [specific issue with quote from text + how to fix]
+
+**THESIS ANALYSIS** 🎯
+- Clarity: [X/10] — [feedback]
+- Arguability: [X/10] — [feedback]
+- Suggested rewrite: "[better thesis]"
+
+**STRUCTURE & FLOW** 📐
+- Introduction: [feedback]
+- Body paragraphs: [feedback]
+- Conclusion: [feedback]
+- Transitions: [feedback]
+
+**SENTENCE-LEVEL FEEDBACK** ✍️
+- Strongest sentence: "[quote]"
+- Weakest sentence: "[quote]" → Suggested rewrite: "[better version]"
+- Vocabulary level: [appropriate/too simple/too complex]
+
+**TOP 3 ACTION ITEMS** 🚀
+1. [most impactful change to make right now]
+2. [second most impactful change]
+3. [third most impactful change]
+
+**REVISED OPENING PARAGRAPH** 📝
+[Write an improved version of their opening]"""
+    try:
+        response = client.chat.completions.create(
+            model=MODEL,
+            messages=[{"role": "system", "content": "You are a Harvard-trained writing coach with 20 years of experience helping students improve their writing."},
+                      {"role": "user", "content": prompt}],
+            temperature=0.5, max_tokens=1500
+        )
+        return jsonify({"response": response.choices[0].message.content, "model": MODEL})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/research_helper", methods=["POST"])
+def research_helper():
+    """Research assistant: thesis, sources, outline, counterarguments"""
+    data = request.json
+    topic = data.get("topic", "").strip()
+    paper_type = data.get("paper_type", "research paper")
+    grade = data.get("grade_level", "high school")
+    if not topic:
+        return jsonify({"error": "Topic required"}), 400
+    prompt = f"""Help a {grade} student write a {paper_type} on: "{topic}"
+
+📋 **RESEARCH ROADMAP**
+
+🎯 **3 Strong Thesis Options** (pick one or combine):
+1. [Thesis option 1]
+2. [Thesis option 2]
+3. [Thesis option 3]
+
+📚 **KEY SOURCES TO FIND** (search these):
+- Academic: [3 specific academic search terms for Google Scholar]
+- Books: [2 specific books with authors]
+- Websites: [3 credible websites with URLs]
+- Statistics: [2 key stats to look for and where to find them]
+
+🗂️ **RECOMMENDED OUTLINE**
+I. Introduction (hook + background + thesis)
+II. [Body section 1 — main argument]
+   A. [Sub-point]  B. [Sub-point]  C. [Evidence needed]
+III. [Body section 2]
+   A. [Sub-point]  B. [Sub-point]  C. [Evidence needed]
+IV. [Body section 3]
+   A. [Sub-point]  B. [Sub-point]  C. [Evidence needed]
+V. Counterargument + Rebuttal
+VI. Conclusion
+
+⚔️ **COUNTERARGUMENTS TO ADDRESS**
+1. [Main counterargument] → Rebuttal: [how to respond]
+2. [Second counterargument] → Rebuttal: [how to respond]
+
+💡 **UNIQUE ANGLE** (what makes your paper stand out):
+[Suggest an original perspective or argument most students miss]
+
+⚠️ **COMMON MISTAKES** to avoid in this topic"""
+    try:
+        response = client.chat.completions.create(
+            model=MODEL,
+            messages=[{"role": "system", "content": "You are an expert research librarian and academic writing coach."},
+                      {"role": "user", "content": prompt}],
+            temperature=0.6, max_tokens=1200
+        )
+        return jsonify({"response": response.choices[0].message.content, "model": MODEL})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/math_tutor", methods=["POST"])
+def math_tutor():
+    """Advanced math tutor: solve + explain + visualize + practice"""
+    data = request.json
+    problem = data.get("problem", "").strip()
+    grade = data.get("grade_level", "high school")
+    show_steps = data.get("show_steps", True)
+    if not problem:
+        return jsonify({"error": "Problem required"}), 400
+    prompt = f"""You are a patient math tutor helping a {grade} student.
+
+PROBLEM: {problem}
+
+Solve this completely:
+
+🎯 **PROBLEM TYPE:** [category — algebra/geometry/calculus/statistics/etc.]
+📚 **CONCEPTS NEEDED:** [list the math concepts required]
+
+{"📝 **STEP-BY-STEP SOLUTION:**" if show_steps else ""}
+Step 1️⃣: [Clear action + why we do this]
+Step 2️⃣: [Clear action + why we do this]
+[continue until solved...]
+
+✅ **FINAL ANSWER:** [boxed answer — clear and prominent]
+
+🔍 **VERIFY:** [show how to check the answer]
+
+💡 **KEY FORMULA/RULE USED:**
+[State the formula or rule, formatted clearly]
+
+🧠 **INTUITION:** (why does this work?)
+[1-2 sentences explaining the math concept intuitively]
+
+📊 **SIMILAR PROBLEM TO PRACTICE:**
+[Give one practice problem]
+[Hidden answer — write "Answer: " then the solution]
+
+⚠️ **COMMON MISTAKES** students make on this type of problem:
+1. [mistake 1]
+2. [mistake 2]"""
+    try:
+        response = client.chat.completions.create(
+            model=MODEL,
+            messages=[{"role": "system", "content": "You are a patient, expert math tutor. Always show all work clearly. Never skip steps."},
+                      {"role": "user", "content": prompt}],
+            temperature=0.3, max_tokens=1200
+        )
+        return jsonify({"response": response.choices[0].message.content, "model": MODEL})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/career_advisor", methods=["POST"])
+def career_advisor():
+    """Education-to-career pathway advisor"""
+    data = request.json
+    interest = data.get("interest", "").strip()
+    grade = data.get("grade_level", "high school")
+    if not interest:
+        return jsonify({"error": "Interest required"}), 400
+    prompt = f"""As a career counselor, help a {grade} student interested in "{interest}".
+
+🎯 **TOP 5 CAREER PATHS** in this field:
+[For each: title, avg salary, job outlook, what they do daily]
+
+🎓 **EDUCATION ROADMAP:**
+- High School: [courses + clubs + activities to start NOW]
+- College: [best majors, minor suggestions]
+- Top Universities: [5 best programs for this field]
+- Certifications: [valuable certs to get]
+- Graduate School: [if needed — which programs]
+
+💼 **SKILLS TO BUILD NOW:**
+- Technical: [3-5 technical skills]
+- Soft Skills: [3 soft skills that matter most]
+- Tools: [specific software/tools to learn]
+
+📈 **INDUSTRY OUTLOOK:**
+- Growth rate: [job market data]
+- Starting salary: [entry-level range]
+- Senior salary: [experienced range]
+- Hot companies hiring: [5 notable employers]
+
+🚀 **ACTION PLAN FOR THIS MONTH:**
+1. [concrete step 1]
+2. [concrete step 2]
+3. [concrete step 3]
+
+🌟 **INSPIRING ROLE MODELS** in this field (to follow/research):
+[3 notable people with brief description]"""
+    try:
+        response = client.chat.completions.create(
+            model=MODEL,
+            messages=[{"role": "system", "content": "You are an experienced career counselor and education advisor helping students plan their futures."},
+                      {"role": "user", "content": prompt}],
+            temperature=0.7, max_tokens=1200
+        )
+        return jsonify({"response": response.choices[0].message.content, "model": MODEL})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
 @app.route("/health")
 def health():
     return jsonify({
         "status": "✅ Running", "model": MODEL,
-        "app": "StudyMind AI", "version": "4.0",
-        "features": 20,
+        "app": "StudyMind AI", "version": "5.0",
+        "features": 26,
         "builder": "Abhishek Ashok Deshmukh — UW Bothell",
-        "challenge": "OpenAI Build Week 2026", "track": "Education"
+        "challenge": "OpenAI Build Week 2026", "track": "Education",
+        "routes": ["/chat", "/homework", "/quiz_adaptive", "/explain_concept",
+                   "/writing_coach", "/research_helper", "/math_tutor",
+                   "/career_advisor", "/essay", "/debate", "/suggest",
+                   "/notes", "/translate", "/lessonplan", "/rubric",
+                   "/practice", "/compare", "/quiz/grade"]
     })
 
 
 if __name__ == "__main__":
-    print("\n" + "="*55)
-    print("  🎓  StudyMind AI v3.0 — OpenAI Build Week 2026")
-    print("  Track: Education | Builder: Abhishek Deshmukh")
-    print("  UW Bothell | 15 AI Features | Free to Use")
-    print("  Open → http://localhost:8080")
-    print("="*55 + "\n")
+    print("\n" + "="*60)
+    print("  🧠  StudyMind AI v5.0 — OpenAI Build Week 2026")
+    print("  Track: Education | Builder: Abhishek Ashok Deshmukh")
+    print("  UW Bothell | 26 AI Features | Streaming Enabled")
+    print("  🚀  Open → http://localhost:8080")
+    print("="*60 + "\n")
     app.run(debug=True, port=8080)
