@@ -65,7 +65,7 @@ Student Types Served:
 ┌─────────────────────────────────────────────────────────────┐
 │  🧒 K-12 Students  →  Homework help, quiz prep, flashcards  │
 │  🎓 College       →  Research, essay coach, test prep       │
-│  👩‍🏫 Teachers      →  Lesson plans, rubrics, lab designs    │
+│  👩‍🏫 Teachers      →  Lesson plans, rubrics, lab designs     │
 │  💼 Career        →  Career advisor, coding help            │
 │  🌍 ESL Learners  →  Language learning, translation         │
 └─────────────────────────────────────────────────────────────┘
@@ -79,58 +79,58 @@ Student Types Served:
 
 ```
 ╔═══════════════════════════════════════════════════════════════════════╗
-║              STUDYMIND AI — SYSTEM ARCHITECTURE v6.0                 ║
+║              STUDYMIND AI — SYSTEM ARCHITECTURE v6.0                  ║
 ╠═══════════════════════════════════════════════════════════════════════╣
 ║                                                                       ║
 ║  ┌─────────────────────────────────────────────────────────────────┐  ║
-║  │                   CLIENT LAYER  (Browser)                        │  ║
-║  │                                                                  │  ║
+║  │                   CLIENT LAYER  (Browser)                       │  ║
+║  │                                                                 │  ║
 ║  │  ┌─────────────┐   ┌──────────────┐   ┌──────────────────────┐  │  ║
 ║  │  │ Sidebar UI  │   │ Chat Window  │   │  Settings Modal      │  │  ║
 ║  │  │ 33 AI modes │   │ messages     │   │  Theme/Grade/Profile │  │  ║
 ║  │  └──────┬──────┘   └──────┬───────┘   └──────────┬───────────┘  │  ║
 ║  │         └─────────────────┼──────────────────────┘              │  ║
-║  │                           │                                      │  ║
+║  │                           │                                     │  ║
 ║  │                  ┌────────▼────────┐                            │  ║
-║  │                  │  send() Router   │  JS dispatcher             │  ║
+║  │                  │  send() Router   │  JS dispatcher            │  ║
 ║  │                  └────────┬────────┘                            │  ║
-║  │                           │                                      │  ║
+║  │                           │                                     │  ║
 ║  │         ┌─────────────────┼──────────────────┐                  │  ║
 ║  │         ▼                 ▼                  ▼                  │  ║
-║  │  ┌────────────┐  ┌──────────────┐  ┌──────────────┐            │  ║
-║  │  │ SSE Stream │  │  JSON Fetch  │  │ localStorage  │            │  ║
-║  │  │ /chat only │  │  25 routes   │  │ history+notes │            │  ║
-║  │  └──────┬─────┘  └──────┬───────┘  └──────────────┘            │  ║
-║  └─────────┼───────────────┼──────────────────────────────────────┘  ║
+║  │  ┌────────────┐  ┌──────────────┐  ┌──────────────┐             │  ║
+║  │  │ SSE Stream │  │  JSON Fetch  │  │ localStorage │             │  ║
+║  │  │ /chat only │  │  25 routes   │  │ history+note │             │  ║
+║  │  └──────┬─────┘  └──────┬───────┘  └──────────────┘             │  ║
+║  └─────────┼───────────────┼────────────────────────────────────-──┘  ║
 ║            │               │                                          ║
-║  ══════════╪═══════════════╪═══════════ HTTP / SSE ════════════════  ║
+║  ══════════╪═══════════════╪═══════════ HTTP / SSE ════════════════   ║
 ║            │               │                                          ║
-║  ┌─────────┼───────────────┼──────────────────────────────────────┐  ║
-║  │         │  FLASK BACKEND  (Python 3.13 · Port 8080)            │  ║
-║  │         │               │                                       │  ║
-║  │  ┌──────▼──────┐ ┌──────▼────────────────────────────────┐     │  ║
-║  │  │ /chat route │ │  25 Specialized AI Routes              │     │  ║
-║  │  │ SSE stream  │ │  /homework /math_tutor /quiz_adaptive  │     │  ║
-║  │  │ word-by-word│ │  /timeline /mindmap /test_prep ...     │     │  ║
-║  │  └──────┬──────┘ └──────────────────┬────────────────────┘     │  ║
-║  │         └───────────────┬───────────┘                           │  ║
-║  │                         │                                        │  ║
-║  │                ┌────────▼────────┐                              │  ║
-║  │                │ Groq API Client  │  Python SDK                  │  ║
-║  │                │ stream=True/False│                              │  ║
-║  │                └────────┬────────┘                              │  ║
-║  └─────────────────────────┼────────────────────────────────────┘  ║
-║                             │                                        ║
-║  ═══════════════════════════╪═════════════════ HTTPS ══════════════ ║
-║                             │                                        ║
-║  ┌──────────────────────────▼──────────────────────────────────┐   ║
-║  │                   GROQ INFERENCE CLOUD                        │   ║
-║  │        ┌────────────────────────────────────────┐            │   ║
-║  │        │   Llama 3.3-70B-Versatile               │            │   ║
-║  │        │   70B parameters · 128K context window  │            │   ║
-║  │        │   ~300 tokens/second · <500ms TTFT      │            │   ║
-║  │        └────────────────────────────────────────┘            │   ║
-║  └───────────────────────────────────────────────────────────────┘   ║
+║  ┌─────────┼───────────────┼──────────────────────────────────────┐   ║
+║  │         │  FLASK BACKEND  (Python 3.13 · Port 8080)            │   ║
+║  │         │               │                                      │   ║
+║  │  ┌──────▼──────┐ ┌──────▼────────────────────────────────┐     │   ║
+║  │  │ /chat route │ │  25 Specialized AI Routes             │     │   ║
+║  │  │ SSE stream  │ │  /homework /math_tutor /quiz_adaptive │     │   ║
+║  │  │ word-by-word│ │  /timeline /mindmap /test_prep ...    │     │   ║
+║  │  └──────┬──────┘ └──────────────────┬────────────────────┘     │   ║
+║  │         └───────────────┬───────────┘                          │   ║
+║  │                         │                                      │   ║
+║  │                ┌────────▼────────-┐                            │   ║
+║  │                │ Groq API Client  │  Python SDK                │   ║
+║  │                │ stream=True/False│                            │   ║
+║  │                └────────┬────────-┘                            │   ║
+║  └─────────────────────────┼───────────────────────────--─────────┘   ║
+║                            │                                          ║
+║  ══════════════════════════╪=═════════════════ HTTPS ══════════════   ║
+║                            │                                          ║
+║  ┌─────────────────────────▼-──────────────────────────────────--┐    ║
+║  │                   GROQ INFERENCE CLOUD                        │    ║
+║  │        ┌────────────────────────────────────────┐             │    ║
+║  │        │   Llama 3.3-70B-Versatile              │             │    ║
+║  │        │   70B parameters · 128K context window │             │    ║
+║  │        │   ~300 tokens/second · <500ms TTFT     │             │    ║
+║  │        └────────────────────────────────────────┘             │    ║
+║  └───────────────────────────────────────────────────────────────┘    ║
 ╚═══════════════════════════════════════════════════════════════════════╝
 ```
 
@@ -244,32 +244,32 @@ app.py  (1,125 lines — Flask REST API)
 USER INPUT
     │
     ▼
-┌──────────────────────────────────────────────────────────────┐
-│                    PROMPT ENGINEERING                          │
+┌───────────────────────────────────────────────────────────-───┐
+│                    PROMPT ENGINEERING                         │
 │                                                               │
 │  Layer 1 — SYSTEM PROMPT                                      │
 │    ├─ StudyMind AI persona                                    │
 │    ├─ 12 core capabilities defined                            │
 │    └─ Teaching philosophy (examples, structure, patience)     │
 │                                                               │
-│  Layer 2 — STRUCTURED TASK PROMPT  (per route)               │
+│  Layer 2 — STRUCTURED TASK PROMPT  (per route)                │
 │    ├─ Grade-appropriate language level                        │
 │    ├─ Specific output format (headers, tables, emojis)        │
 │    ├─ Step-by-step constraints                                │
 │    └─ Domain-specific sections (labs get Safety, etc.)        │
 │                                                               │
 │  Layer 3 — PARAMETERS  (tuned per task)                       │
-│    ├─ temperature: 0.4 (code/math) → 0.7 (creative writing)  │
+│    ├─ temperature: 0.4 (code/math) → 0.7 (creative writing)   │
 │    ├─ max_tokens:  900–1400  (speed vs depth balance)         │
 │    └─ stream: True (/chat) | False (structured routes)        │
-└───────────────────────────────┬──────────────────────────────┘
+└──────────────────────────────-─┬────────────────────────────-──┘
                                  │
                                  ▼
                       ┌─────────────────────┐
-                      │   Groq API (HTTPS)   │
-                      │  Llama 3.3-70B        │
-                      │  ~300 tokens/sec      │
-                      └──────────┬───────────┘
+                      │   Groq API (HTTPS)  │
+                      │  Llama 3.3-70B      │
+                      │  ~300 tokens/sec    │
+                      └──────────┬──────────┘
                                  │
               ┌──────────────────┴──────────────────┐
               ▼                                     ▼
@@ -300,8 +300,8 @@ Browser                    Flask /chat              Groq Cloud
    │                           │                        │
    │◄── data:{"done":true} ────│                        │
    │    finalizeStreamingMsg() │                        │
-   │    remove ▌ cursor         │                        │
-   │    show copy + read aloud  │                        │
+   │    remove ▌ cursor        │                        │
+   │    show copy + read aloud │                        │
 ```
 
 ---
@@ -310,26 +310,26 @@ Browser                    Flask /chat              Groq Cloud
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                    COMPLETE DATA FLOW                         │
+│                    COMPLETE DATA FLOW                       │
 └─────────────────────────────────────────────────────────────┘
 
   USER TYPES MESSAGE + PRESSES SEND
               │
               ▼
      ┌─────────────────┐
-     │   send()  in JS  │   reads: mode, gradeLevel, inputText
+     │   send()  in JS │   reads: mode, gradeLevel, inputText
      └────────┬────────┘
               │
               ▼
-  ┌─────────────────────────────────────────────┐
-  │         MODE ROUTER  (33 branches)            │
+  ┌─────────────────────────────────────────────-┐
+  │         MODE ROUTER  (33 branches)           │
   │   'mindmap'     → /mindmap                   │
   │   'testprep'    → /test_prep                 │
   │   'homework'    → /homework                  │
   │   'codinghelp'  → /coding_help               │
   │   'chat'        → /chat  (SSE streaming)     │
   │   ... (33 total branches)                    │
-  └──────────────────────┬──────────────────────┘
+  └──────────────────────┬──────────────────────-┘
                          │
            ┌─────────────┴──────────────┐
            ▼                            ▼
@@ -347,17 +347,17 @@ Browser                    Flask /chat              Groq Cloud
            └─────────────┬──────────────┘
                          ▼
             ┌──────────────────────────┐
-            │       Message Bubble      │
-            │  📋 Copy to clipboard     │
-            │  🔊 Read Aloud button     │
-            │  💾 Save to Notes button  │
+            │       Message Bubble     │
+            │  📋 Copy to clipboard    │
+            │  🔊 Read Aloud button    │
+            │  💾 Save to Notes button │
             └─────────────┬────────────┘
                           │
                           ▼
             ┌──────────────────────────┐
-            │       localStorage        │
-            │   Chat history (30 max)   │
-            │   Saved notes collection  │
+            │       localStorage       │
+            │   Chat history (30 max)  │
+            │   Saved notes collection │
             └──────────────────────────┘
 ```
 
@@ -435,19 +435,19 @@ Browser                    Flask /chat              Groq Cloud
 ```
 ┌─────────────────┬──────────────────────────────────────────────────┐
 │ FRONTEND        │ HTML5 · CSS3 · Vanilla JavaScript (ES6+)         │
-│                 │ Google Fonts (Inter) · Web Speech API             │
-│                 │ Server-Sent Events (SSE) · localStorage           │
+│                 │ Google Fonts (Inter) · Web Speech API            │
+│                 │ Server-Sent Events (SSE) · localStorage          │
 ├─────────────────┼──────────────────────────────────────────────────┤
-│ BACKEND         │ Python 3.13 · Flask 3.0 · flask-cors              │
-│                 │ python-dotenv · Gunicorn (production-ready)       │
+│ BACKEND         │ Python 3.13 · Flask 3.0 · flask-cors             │
+│                 │ python-dotenv · Gunicorn (production-ready)      │
 ├─────────────────┼──────────────────────────────────────────────────┤
-│ AI ENGINE       │ Groq Inference API (free tier)                    │
-│                 │ Model: llama-3.3-70b-versatile                    │
-│                 │ Speed: ~300 tokens/sec · Context: 128K tokens     │
+│ AI ENGINE       │ Groq Inference API (free tier)                   │
+│                 │ Model: llama-3.3-70b-versatile                   │
+│                 │ Speed: ~300 tokens/sec · Context: 128K tokens    │
 ├─────────────────┼──────────────────────────────────────────────────┤
 │ DEV TOOLS       │ GitHub Copilot · VS Code · Git                   │
 ├─────────────────┼──────────────────────────────────────────────────┤
-│ DEPLOY-READY    │ Render · Railway · Heroku · Fly.io                │
+│ DEPLOY-READY    │ Render · Railway · Heroku · Fly.io               │
 └─────────────────┴──────────────────────────────────────────────────┘
 ```
 
